@@ -4,7 +4,7 @@ Landing page pemasaran B2B berbahasa Indonesia. HTML, CSS, dan JavaScript murni;
 
 ## Membuka lokal
 
-Buka `index.html` langsung di Chrome, Firefox, Edge, atau Safari. Inter dimuat dari Google Fonts; jika tidak ada koneksi, browser memakai tumpukan sans-serif sistem.
+Buka `index.html` langsung di Chrome, Firefox, Edge, atau Safari. Inter dan Montserrat dimuat dari Google Fonts; jika tidak ada koneksi, browser memakai tumpukan sans-serif sistem.
 
 Untuk preview melalui server lokal opsional, jalankan `python -m http.server 8080` dari folder proyek, lalu buka `http://localhost:8080`.
 

@@ -31,6 +31,26 @@ document.addEventListener('click', event => {
 });
 matchMedia('(min-width: 761px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
 
+const rotatingPhrase = document.querySelector('[data-rotating-phrase]');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+if (rotatingPhrase && !reduceMotion.matches) {
+  const phrases = [
+    'untuk semua cabang.',
+    'dari harga ke WOP.',
+    'dan pesanan custom.',
+    'lintas cabang.',
+  ];
+  let phraseIndex = 0;
+  window.setInterval(() => {
+    rotatingPhrase.classList.add('is-changing');
+    window.setTimeout(() => {
+      phraseIndex = (phraseIndex + 1) % phrases.length;
+      rotatingPhrase.textContent = phrases[phraseIndex];
+      rotatingPhrase.classList.remove('is-changing');
+    }, 220);
+  }, 3200);
+}
+
 const featureContent = {
   harga: ['Harga custom, lebih terstruktur.', 'Hitung estimasi dari bahan, ukuran, jenis sablon, jumlah, dan biaya kaos berdasarkan master data yang diatur Owner.', 'Kalkulator harga', 'Bahan kaos', 'Cotton combed', 'Jenis sablon', 'Sablon custom', 'Jumlah pesanan', '48 pcs', 'Komponen pesanan', 'Siap dihitung', 'Mengikuti master data usaha'],
   pesanan: ['Setiap detail punya tempat.', 'Catat spesifikasi pesanan, deadline, status pembayaran, dan sisa piutang. Pengadaan kaos dicatat untuk kebutuhan pesanan.', 'Detail pesanan', 'Pesanan', 'Kaos komunitas', 'Cabang', 'Pusat', 'Status pembayaran', 'DP tercatat', 'Pengadaan kaos', 'Terkait pesanan', 'Detail pesanan tetap terhubung'],
