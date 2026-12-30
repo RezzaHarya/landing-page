@@ -5,6 +5,13 @@ import PrintCraftDemo from './PrintCraftDemo.jsx';
 import SitePolicy, { policyTitles } from './SitePolicy.jsx';
 
 const printCraftUrl = (import.meta.env.VITE_PRINTCRAFT_URL || 'https://dutamedia-printcraft.vercel.app').replace(/\/$/, '');
+const languageOptions = [['id', 'Bahasa Indonesia'], ['en', 'English'], ['nl', 'Nederlands'], ['ja', '日本語'], ['ko', '한국어'], ['ar', 'العربية'], ['zh_CN', '中文（简体）'], ['es', 'Español'], ['fr', 'Français'], ['de', 'Deutsch'], ['pt', 'Português']];
+const themeNames = {
+  id: ['Tema', 'Sistem', 'Terang', 'Gelap'], en: ['Theme', 'System', 'Light', 'Dark'], nl: ['Thema', 'Systeem', 'Licht', 'Donker'],
+  ja: ['テーマ', 'システム', 'ライト', 'ダーク'], ko: ['테마', '시스템', '라이트', '다크'], ar: ['المظهر', 'النظام', 'فاتح', 'داكن'],
+  zh_CN: ['主题', '跟随系统', '浅色', '深色'], es: ['Tema', 'Sistema', 'Claro', 'Oscuro'], fr: ['Thème', 'Système', 'Clair', 'Sombre'],
+  de: ['Design', 'System', 'Hell', 'Dunkel'], pt: ['Tema', 'Sistema', 'Claro', 'Escuro'],
+};
 
 const faqs = [
   ['Apa itu PrintCraft?', 'PrintCraft membantu usaha sablon dan konveksi mengelola pesanan, pengadaan, pembayaran, dokumen, dan produksi dalam satu workspace.'],
@@ -60,6 +67,14 @@ export default function App() {
   const [productsOpen, setProductsOpen] = useState(false);
   const [formMessage, setFormMessage] = useState('');
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [locale, setLocale] = useState(() => {
+    const saved = window.localStorage.getItem('threadkarsa-locale');
+    return languageOptions.some(([code]) => code === saved) ? saved : 'id';
+  });
+  const [theme, setTheme] = useState(() => {
+    const saved = window.localStorage.getItem('threadkarsa-theme');
+    return ['system', 'light', 'dark'].includes(saved) ? saved : 'system';
+  });
   const productMenuRef = useRef(null);
   const productButtonRef = useRef(null);
   const menuButtonRef = useRef(null);
@@ -68,6 +83,37 @@ export default function App() {
     setMenuOpen(false);
     setProductsOpen(false);
   }
+
+  const localizedThemeNames = themeNames[locale] || themeNames.en;
+  const renderPreferences = suffix => <div className="site-preferences">
+    <label className="sr-only" htmlFor={`site-language-${suffix}`}>{locale === 'id' ? 'Bahasa' : 'Language'}</label>
+    <select id={`site-language-${suffix}`} className="language-select" value={locale} onChange={event => setLocale(event.target.value)}>
+      {languageOptions.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
+    </select>
+    <label className="sr-only" htmlFor={`site-theme-${suffix}`}>{localizedThemeNames[0]}</label>
+    <select id={`site-theme-${suffix}`} className="theme-toggle" value={theme} onChange={event => setTheme(event.target.value)}>
+      <option value="system">{localizedThemeNames[1]}</option><option value="light">{localizedThemeNames[2]}</option><option value="dark">{localizedThemeNames[3]}</option>
+    </select>
+  </div>;
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
+    window.localStorage.setItem('threadkarsa-locale', locale);
+  }, [locale]);
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const apply = () => {
+      const dark = theme === 'dark' || (theme === 'system' && media.matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    };
+    apply();
+    window.localStorage.setItem('threadkarsa-theme', theme);
+    media.addEventListener('change', apply);
+    return () => media.removeEventListener('change', apply);
+  }, [theme]);
 
   useEffect(() => {
     const update = () => {
@@ -170,8 +216,9 @@ export default function App() {
           {isHome && <><a className="nav-link" href="#fitur" onClick={closeNavigation}>Fitur</a><a className="nav-link" href="#alur" onClick={closeNavigation}>Solusi</a><a className="nav-link" href="#mitra" onClick={closeNavigation}>Mitra</a><a className="nav-link" href="#faq" onClick={closeNavigation}>FAQ</a><a className="nav-login" href={`${printCraftUrl}/login`} onClick={closeNavigation}>Masuk</a></>}
           {!isHome && <a className="nav-link" href="#tentang" onClick={closeNavigation}>Tentang</a>}
           <a className="mobile-cta" href="#kontak" onClick={closeNavigation}>Kontak</a>
+          {renderPreferences('mobile')}
         </nav>
-        <div className="nav-actions"><a className="button button-blue button-small" href="#kontak">Kontak</a></div>
+        <div className="nav-actions">{renderPreferences('desktop')}<a className="button button-blue button-small" href="#kontak">Kontak</a></div>
       </div>
     </header>
 
