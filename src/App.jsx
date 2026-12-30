@@ -89,6 +89,7 @@ export default function App() {
     <label className="sr-only" htmlFor={`site-language-${suffix}`}>{locale === 'id' ? 'Bahasa' : 'Language'}</label>
     <span className="preference-field">
       <svg className="preference-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M2.9 10h14.2M10 2.75c2 2.05 3 4.47 3 7.25s-1 5.2-3 7.25c-2-2.05-3-4.47-3-7.25s1-5.2 3-7.25Z"/></svg>
+      <svg className="preference-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2.5 4.5 3.5 3 3.5-3"/></svg>
       <select id={`site-language-${suffix}`} className="language-select" value={locale} onChange={event => setLocale(event.target.value)}>
         {languageOptions.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
       </select>
@@ -98,6 +99,7 @@ export default function App() {
       <svg className="preference-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         {theme === 'system' ? <><rect x="2.75" y="3.5" width="14.5" height="10.5" rx="1.7"/><path d="M7 17h6M10 14v3"/></> : theme === 'light' ? <><circle cx="10" cy="10" r="3.1"/><path d="M10 1.8v2M10 16.2v2M18.2 10h-2M3.8 10h-2m14-5.8-1.4 1.4M5.6 14.4l-1.4 1.4m11.6 0-1.4-1.4M5.6 5.6 4.2 4.2"/></> : <path d="M15.9 12.9A7 7 0 0 1 7.1 4.1a7.25 7.25 0 1 0 8.8 8.8Z"/>}
       </svg>
+      <svg className="preference-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2.5 4.5 3.5 3 3.5-3"/></svg>
       <select id={`site-theme-${suffix}`} className="theme-toggle" value={theme} onChange={event => setTheme(event.target.value)}>
         <option value="system">{localizedThemeNames[1]}</option><option value="light">{localizedThemeNames[2]}</option><option value="dark">{localizedThemeNames[3]}</option>
       </select>

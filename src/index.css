@@ -202,13 +202,15 @@ html { scroll-behavior:smooth; scroll-padding-top:92px; }
 
 .nav-actions,.site-preferences { display:flex;align-items:center;gap:8px; }
 .preference-field { position:relative;display:inline-flex;align-items:center; }
-.preference-icon { position:absolute;left:10px;z-index:1;width:15px;height:15px;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none; }
-.language-select,.theme-toggle { min-height:38px;padding:0 10px 0 31px;border:1px solid #d6dce6;border-radius:9px;background:var(--page);color:var(--ink);font:inherit;font-size:12px;font-weight:700; }
-.language-select { max-width:168px; }
+.preference-icon { position:absolute;left:8px;z-index:1;width:15px;height:15px;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none; }
+.preference-chevron { position:absolute;right:6px;z-index:1;width:11px;height:11px;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none; }
+.language-select,.theme-toggle { width:44px;min-height:38px;padding:0;border:1px solid #d6dce6;border-radius:9px;background:var(--page);color:transparent;font:inherit;font-size:12px;font-weight:700;text-indent:-999px;appearance:none;-webkit-appearance:none; }
+.language-select option,.theme-toggle option { color:var(--ink);background:var(--page);font-size:13px;text-indent:0; }
 .theme-toggle { cursor:pointer; }
+.language-select { cursor:pointer; }
 .theme-toggle:hover,.language-select:hover { border-color:var(--blue); }
 .main-nav .site-preferences { display:none; }
-@media(max-width:760px) { .nav-actions { display:none; }.main-nav .site-preferences { display:flex;padding:8px; }.language-select { max-width:190px; } }
+@media(max-width:760px) { .nav-actions { display:none; }.main-nav .site-preferences { display:flex;padding:8px; } }
 
 :root[data-theme="dark"] { --page:#111827;--surface:#1b2535;--ink:#f3f6fb;--muted:#b2bdcc;--line:#344155;color:var(--ink);background:var(--page); }
 :root[data-theme="dark"] body,:root[data-theme="dark"] .site-header { background-color:var(--page);color:var(--ink); }
