@@ -3,747 +3,598 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="PrintCraft dari ThreadKarsa: sistem operasional dan kalkulator harga custom untuk usaha sablon dan konveksi. Diskusikan kebutuhan workshop dan jadwalkan demo.">
-<title>PrintCraft by ThreadKarsa | Sistem Operasional Sablon &amp; Konveksi</title>
+<meta name="theme-color" content="#2f5bff">
+<meta name="description" content="ThreadKarsa adalah startup SaaS operasional usaha Indonesia. Layanan pertama kami, PrintCraft, membantu usaha sablon dan konveksi mengelola harga custom, pesanan, pengadaan kaos, invoice, WOP, dan cabang.">
+<title>ThreadKarsa · SaaS Operasional &amp; PrintCraft untuk Sablon dan Konveksi</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="styles.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="kirimin-theme.css">
-<script src="script.js" defer>
-</script>
-<noscript><style>.menu-toggle{display:none!important}.feature-tabs{display:none}.main-nav{display:flex}@media(max-width:760px){.site-header{position:absolute;height:auto}.nav-wrap{flex-wrap:wrap;padding-block:12px}.main-nav{position:static;box-shadow:none;border:0;flex-direction:row;flex-wrap:wrap;gap:12px;margin-top:12px}.main-nav .nav-cta{margin:0}.hero{padding-top:280px}}</style></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="saas.css">
+<script src="script.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#konten">Lewati navigasi</a>
-<header class="site-header"> <div class="nav-wrap container"> <a class="brand" href="#beranda" aria-label="PrintCraft by ThreadKarsa, ke beranda"> <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path fill="#ffffff" fill-rule="evenodd" d="M9 10h30v7H27.5v21h-7V17H9z"/></svg></span> <span class="brand-wordmark">PrintCraft<small>by ThreadKarsa</small></span> </a> <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Buka menu navigasi"><span aria-hidden="true"></span></button> <nav id="main-nav" class="main-nav" aria-label="Navigasi utama"> <a href="#fitur">Fitur</a>
-<a href="#solusi">Solusi</a>
-<a href="#studi-kasus">Studi Kasus</a>
-<a href="#harga">Harga</a>
-<a href="#faq">FAQ</a> <a class="pill nav-cta" href="#demo">Jadwalkan Demo</a> </nav> </div> </header>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="#beranda" aria-label="ThreadKarsa, ke beranda">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" focusable="false">
+          <defs>
+            <linearGradient id="tk-logo-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0b1a5c"/>
+              <stop offset="100%" stop-color="#2f5bff"/>
+            </linearGradient>
+          </defs>
+          <rect width="48" height="48" rx="12" fill="url(#tk-logo-grad)"/>
+          <path fill="#ffffff" d="M8 9h32v8H28.5v22h-9V17H8Z"/>
+        </svg>
+      </span>
+      <span class="brand-wordmark">ThreadKarsa<small>SaaS Operasional</small></span>
+    </a>
+
+    <nav id="main-nav" class="main-nav" aria-label="Navigasi utama">
+      <div class="nav-links">
+        <a href="#layanan">Layanan</a>
+        <a href="#printcraft">PrintCraft</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#modul">Modul</a>
+        <a href="#paket">Paket</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a class="btn btn-primary btn-sm nav-cta-mobile" href="#demo">Jadwalkan Demo</a>
+    </nav>
+
+    <a class="btn btn-primary btn-sm nav-cta-desktop" href="#demo">Jadwalkan Demo</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Buka menu navigasi">
+      <span aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
 <main id="konten">
-<section class="hero" id="beranda"> <div class="container hero-inner"> <div class="hero-copy"> <p class="hero-micro">Untuk usaha sablon &amp; konveksi</p> <h1 class="display"><span class="hero-title-line">Rapikan operasional sablon</span><span class="hero-accent-wrap"><span class="hero-accent" data-rotating-phrase aria-hidden="true">untuk semua cabang.</span><span class="sr-only">untuk semua cabang.</span></span></h1> <p class="hero-lead">Kalkulasi harga custom, catat pesanan dan pengadaan kaos, lalu siapkan invoice dan WOP dalam satu alur kerja.</p> <div class="hero-actions">
-<a class="pill" href="#demo">Jadwalkan Demo 
-</a>
-<a class="pill pill-light" href="#fitur">Lihat Fitur</a>
-</div>  </div> <div class="side-preview side-left" aria-hidden="true">
-<div class="preview-head">PrintCraft <span>Pengadaan</span>
-</div>
-<div class="preview-content">
-<b>Kaos untuk pesanan</b>
-<small>Data contoh · Cabang Pusat</small>
-<div class="shirt-icon"><svg viewBox="0 0 90 70" width="70" height="60" aria-hidden="true"><path d="m28 7-17 9-9 19 16 8 7-10v32h40V33l7 10 16-8-9-19-17-9c-5 14-29 14-34 0Z" fill="#66c88a"/><path d="M28 7c5 16 29 16 34 0" fill="none" stroke="#3b9962" stroke-width="4"/></svg></div>
-<span>Kaos polos · Cotton combed</span>
-<div class="preview-line">
-</div>
-<div class="preview-line short">
-</div>
-<div class="mini-status">✓ Pengadaan tercatat</div>
-</div>
-</div>
-<div class="side-preview side-right" aria-hidden="true">
-<div class="preview-head">PrintCraft <span>Dokumen</span>
-</div>
-<div class="preview-content">
-<b>Work Order</b>
-<small>WOP-CONTOH-001</small>
-<div class="paper-preview">
-<span>PRODUKSI</span>
-<div class="preview-line">
-</div>
-<div class="preview-line short">
-</div>
-<div class="preview-line">
-</div>
-<small>Tanpa nominal harga</small>
-</div>
-<div class="mini-status">▤ Siap dicetak</div>
-</div>
-</div>
-<div class="dashboard-scene" role="img" aria-label="Mockup ilustratif dashboard PrintCraft dengan ringkasan pesanan, pembayaran, cabang dan aktivitas"> <div class="dash-window"> <div class="dash-top">
-<div class="dash-brand">
-<span class="mini-mark">P</span> PrintCraft <small>WORKSPACE</small>
-</div>
-<div class="dash-top-right">
-<span class="dash-live">
-<b>
-</b> Ilustrasi</span>
-<span class="dash-avatar">TK</span>
-</div>
-</div> <div class="dash-content"> <aside class="dash-sidebar">
-<b>Ringkasan</b>
-<span>Pesanan</span>
-<span>Kalkulator</span>
-<span>Pengadaan kaos</span>
-<span>Invoice &amp; WOP</span>
-<span>Rekap cabang</span>
-</aside> <div class="dash-main">
-<div class="dash-heading">
-<div>
-<span>Ringkasan operasional</span>
-<small>Data contoh · Bukan data pelanggan</small>
-</div>
-<span class="mock-select">Semua cabang⌄</span>
-</div> <div class="dash-stats">
-<div>
-<small>Pesanan aktif</small>
-<strong class="tabular">18</strong>
-<span class="stat-hint">Ilustrasi</span>
-</div>
-<div>
-<small>Menunggu DP</small>
-<strong class="tabular">04</strong>
-<span class="stat-hint amber">Perlu ditinjau</span>
-</div>
-<div>
-<small>Cabang</small>
-<strong class="tabular">02</strong>
-<span class="stat-hint">Pusat · Sleman/UGM</span>
-</div>
-</div> <div class="dash-lower">
-<div class="dash-orders">
-<div class="dash-section-title">Pesanan terbaru <span>Contoh</span>
-</div>
-<div class="order-line">
-<i class="order-dot green-dot">
-</i>
-<div>
-<b>Kaos komunitas</b>
-<small>Perlu pengadaan kaos</small>
-</div>
-<span class="status-tag tag-progress">Diproses</span>
-</div>
-<div class="order-line">
-<i class="order-dot yellow-dot">
-</i>
-<div>
-<b>Seragam workshop</b>
-<small>Invoice disiapkan</small>
-</div>
-<span class="status-tag tag-wait">Menunggu</span>
-</div>
-<div class="order-line">
-<i class="order-dot">
-</i>
-<div>
-<b>Kaos acara</b>
-<small>Cabang Sleman/UGM</small>
-</div>
-<span class="status-tag tag-paid">DP tercatat</span>
-</div>
-</div>
-<div class="dash-activity">
-<div class="dash-section-title">Aktivitas</div>
-<div class="activity-row">
-<span class="activity-icon">↗</span>
-<p>Estimasi harga dibuat<small>Cabang Pusat · contoh</small>
-</p>
-</div>
-<div class="activity-row">
-<span class="activity-icon pale">▤</span>
-<p>WOP siap dicetak<small>Tanpa nominal harga</small>
-</p>
-</div>
-<div class="activity-row">
-<span class="activity-icon">✓</span>
-<p>Status pembayaran dicatat<small>Ilustrasi operasional</small>
-</p>
-</div>
-</div>
-</div> </div> </div> </div>  <div class="scene-caption">Tampilan ilustratif PrintCraft</div> </div> </div> <div class="hero-bottom container">
-<span>Dirancang untuk kebutuhan usaha sablon dan konveksi</span>
-<span class="hero-bottom-line">
-</span>
-<span>Yogyakarta, Indonesia</span>
-</div> </section>
-<section class="section feature-showcase" id="fitur">
-<div class="container">
-<div class="center-heading">
-<h2 class="display section-title">Dari komponen pesanan<br>ke estimasi harga custom.</h2>
-</div>
-<div class="feature-tabs" role="tablist" aria-label="Jelajahi alur PrintCraft">
-<button id="tab-harga" role="tab" aria-selected="true" aria-controls="feature-panel" data-feature="harga">Kalkulasi</button>
-<button id="tab-pesanan" role="tab" aria-selected="false" aria-controls="feature-panel" tabindex="-1" data-feature="pesanan">Pesanan</button>
-<button id="tab-dokumen" role="tab" aria-selected="false" aria-controls="feature-panel" tabindex="-1" data-feature="dokumen">Dokumen</button>
-<button id="tab-rekap" role="tab" aria-selected="false" aria-controls="feature-panel" tabindex="-1" data-feature="rekap">Rekap</button>
-</div>
-<div class="showcase-panel" id="feature-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-harga">
-<div class="showcase-copy">
-<h3 class="display" id="feature-title">Harga custom, lebih terstruktur.</h3>
-<p id="feature-description">Hitung estimasi dari bahan, ukuran, jenis sablon, jumlah, dan biaya kaos berdasarkan master data yang diatur Owner.</p>
-<a class="pill" href="#modul">Jelajahi fitur 
-</a>
-</div>
-<div class="calculator-visual" aria-label="Ilustrasi kalkulator harga PrintCraft">
-<div class="calc-paper">
-<div class="calc-top">
-<span class="mini-mark">P</span>
-<b id="visual-title">Kalkulator harga</b>
-<span class="sample">Ilustrasi</span>
-</div>
-<div class="calc-fields">
-<div>
-<small id="visual-label-a">Bahan kaos</small>
-<strong id="visual-value-a">Cotton combed</strong>
-</div>
-<div>
-<small id="visual-label-b">Jenis sablon</small>
-<strong id="visual-value-b">Sablon custom</strong>
-</div>
-<div>
-<small id="visual-label-c">Jumlah pesanan</small>
-<strong id="visual-value-c">48 pcs</strong>
-</div>
-</div>
-<div class="calc-result">
-<span id="visual-label-d">Komponen pesanan</span>
-<b id="visual-value-d">Siap dihitung 
-</b>
-</div>
-<small class="calc-caption">Data ilustratif · bukan penawaran harga</small>
-</div>
-<span class="floating-chip">✓ <span id="feature-chip">Mengikuti master data usaha</span>
-</span>
-</div>
-</div>
-</div>
-</section>
-<section class="section editorial" id="solusi">
-<div class="container">
-<div class="editorial-row">
-<div class="editorial-copy">
-<h2 class="display section-title">Satu alur kerja dari hitung harga sampai rekap.</h2>
-<p class="section-lead">Kalkulasi harga, pesanan, pengadaan kaos, invoice, WOP, dan laporan terhubung dalam alur kerja PrintCraft.</p>
-<div class="editorial-detail">
-<h3 class="display">Spesifikasi, deadline, dan pembayaran.</h3>
-<p>Catat spesifikasi, deadline, DP, dan piutang. Kaitkan pembelian kaos polos dengan pesanan yang membutuhkannya.</p>
-<a class="pill" href="#alur">Lihat alur kerja 
-</a>
-</div>
-</div>
-<div class="editorial-art order-art">
-<div class="art-grid">
-</div>
-<div class="garment">
-<svg viewBox="0 0 300 300" aria-hidden="true">
-<path d="M92 40 45 68 12 131 63 158 82 127v132h136V127l19 31 51-27-33-63-47-28c-14 33-102 33-116 0Z" fill="#73d397"/>
-<path d="M92 40c13 39 103 39 116 0l-21-7c-13 21-61 21-74 0Z" fill="#439d69"/>
-<path d="M88 116v139M211 116v139" stroke="#53b97d" stroke-width="3"/>
-<path d="M111 145h78v62h-78z" fill="#effff4" opacity=".9"/>
-<path d="m129 174 14 13 28-28" fill="none" stroke="#439d69" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-</div>
-<div class="order-overlay">
-<div class="overlay-title">
-<span class="mini-mark">P</span>
-<b>Pesanan workshop</b>
-<small>Contoh</small>
-</div>
-<div class="overlay-line">
-<span>Kaos komunitas</span>
-<b class="tabular">48 pcs</b>
-</div>
-<div class="overlay-line">
-<span>Cabang</span>
-<b>Pusat</b>
-</div>
-<div class="overlay-line">
-<span>Pembayaran</span>
-<b class="status-text">DP tercatat</b>
-</div>
-<div class="overlay-note">Pengadaan kaos terkait pesanan 
-</div>
-</div>
-<span class="art-caption">Ilustrasi alur pesanan</span>
-</div>
-</div>
-<div class="editorial-row reverse">
-<div class="editorial-copy">
-<h2 class="display section-title">Invoice untuk pelanggan.<br>WOP untuk tim produksi.</h2>
-<p class="section-lead">Invoice untuk pelanggan. WOP sebagai acuan kerja tim produksi.</p>
-<div class="editorial-detail">
-<h3 class="display">WOP tanpa nominal harga.</h3>
-<p>Work Order Production memuat kebutuhan produksi tanpa menampilkan nominal harga sesuai rancangan proyek.</p>
-<a class="pill" href="#demo">Bahas kebutuhan Anda 
-</a>
-</div>
-</div>
-<div class="editorial-art document-art">
-<div class="document-sheet back-sheet">
-<span>PrintCraft</span>
-<h4>INVOICE</h4>
-<div class="doc-rule">
-</div>
-<div class="doc-rule">
-</div>
-<div class="doc-rule short">
-</div>
-</div>
-<div class="document-sheet front-sheet">
-<div class="doc-brand">
-<span class="mini-mark">P</span> PrintCraft <small>CONTOH</small>
-</div>
-<h4>Work Order<br>Production.</h4>
-<p class="doc-code tabular">WOP-CONTOH-001</p>
-<div class="doc-row">
-<span>Produk</span>
-<b>Kaos komunitas</b>
-</div>
-<div class="doc-row">
-<span>Jumlah</span>
-<b>48 pcs</b>
-</div>
-<div class="doc-row">
-<span>Bahan</span>
-<b>Cotton combed</b>
-</div>
-<div class="doc-rule">
-</div>
-<div class="doc-rule short">
-</div>
-<div class="doc-stamp">PRODUKSI<br>
-<b>Tanpa nominal harga</b>
-</div>
-</div>
-<span class="art-caption">Ilustrasi dokumen · data contoh</span>
-</div>
-</div>
-</div>
-</section>
-<section class="section problems" id="tantangan"> <div class="container"> <div class="section-head split-head">
-<div>
-<h2 class="display section-title">Pesanan custom punya banyak detail. Catatannya sering terpencar.</h2>
-</div>
-<p class="section-lead">Dari estimasi awal sampai rekap cabang, tiap langkah membawa informasi yang perlu tetap terhubung.</p>
-</div> <div class="problem-grid">
-<article class="problem-item">
-<h3 class="display">Hitung harga satu per satu</h3>
-<p>Estimasi custom bergantung pada bahan, ukuran, sablon, jumlah, dan biaya kaos.</p>
-</article>
-<article class="problem-item">
-<h3 class="display">Detail pesanan terpencar</h3>
-<p>Spesifikasi, deadline, DP, dan piutang mudah tersebar di catatan atau chat.</p>
-</article>
-<article class="problem-item">
-<h3 class="display">Pengadaan sulit ditelusuri</h3>
-<p>Pembelian kaos polos perlu dikaitkan dengan pesanan yang membutuhkannya.</p>
-</article>
-<article class="problem-item">
-<h3 class="display">Dokumen dibuat berulang</h3>
-<p>Invoice dan acuan kerja produksi perlu disiapkan untuk pesanan yang berjalan.</p>
-</article>
-<article class="problem-item">
-<h3 class="display">Cabang sulit dipantau bersama</h3>
-<p>Owner membutuhkan rekap transaksi dan laporan dari cabang yang berbeda.</p>
-</article>
-</div> </div> </section>
-<section class="workflow" id="alur"> <div class="container workflow-inner">
-<div class="workflow-copy">
-<h2 class="display section-title">Dari estimasi menuju pekerjaan produksi.</h2>
-<p>Catat kebutuhan pesanan, ikuti pengadaan kaos per pesanan, lalu siapkan dokumen yang dibutuhkan tim.</p>
-<div class="wop-note">
-<span class="wop-icon">▤</span>
-<span>
-<b>WOP tanpa nominal harga</b>
-<small>Dirancang sebagai acuan PIC produksi.</small>
-</span>
-</div>
-</div> <div class="workflow-steps">
-<div class="flow-step">
-<span>01</span>
-<b>Hitung harga</b>
-<small>Komponen custom</small>
-</div>
-<i>→</i>
-<div class="flow-step">
-<span>02</span>
-<b>Catat pesanan</b>
-<small>Detail &amp; deadline</small>
-</div>
-<i>→</i>
-<div class="flow-step">
-<span>03</span>
-<b>Siapkan pengadaan</b>
-<small>Kaos per pesanan</small>
-</div>
-<i>→</i>
-<div class="flow-step">
-<span>04</span>
-<b>Buat dokumen</b>
-<small>Invoice &amp; WOP</small>
-</div>
-<i>→</i>
-<div class="flow-step">
-<span>05</span>
-<b>Pantau rekap</b>
-<small>Per cabang</small>
-</div>
-</div> </div> </section>
-<section class="section benefits"> <div class="container benefits-grid">
-<div class="benefits-heading">
-<h2 class="display section-title">Untuk alur kerja sablon dan konveksi.</h2>
-<p class="section-lead">Fokus pada alur yang dibutuhkan usaha sablon dan konveksi sehari-hari.</p>
-<a class="text-link" href="#demo">Bahas kebutuhan usaha Anda 
-</a>
-</div>
-<div class="benefit-cards">
-<article class="benefit-card">
-<div class="icon-box">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-<path d="M4 6.5h16M4 12h10M4 17.5h7">
-</path>
-<circle cx="18" cy="16" r="3">
-</circle>
-</svg>
-</div>
-<div>
-<h3 class="display">Pesanan custom sebagai pusat alur</h3>
-<p>Rancangan mengaitkan kalkulasi dan pengadaan kaos dengan pesanan yang sedang diproses.</p>
-</div>
-</article>
-<article class="benefit-card">
-<div class="icon-box">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-<path d="M6 3.8h8l4 4V20H6z">
-</path>
-<path d="M14 4v4h4M9 13h6M9 16h6">
-</path>
-</svg>
-</div>
-<div>
-<h3 class="display">WOP untuk kebutuhan produksi</h3>
-<p>Dokumen kerja produksi tidak menampilkan nominal harga sesuai rancangan kebutuhan.</p>
-</div>
-</article>
-<article class="benefit-card">
-<div class="icon-box">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-<rect x="3.5" y="4" width="17" height="12" rx="1.5">
-</rect>
-<path d="M8 20h8M12 16v4">
-</path>
-</svg>
-</div>
-<div>
-<h3 class="display">Akses melalui browser</h3>
-<p>Dirancang untuk digunakan di komputer atau smartphone tanpa memasang aplikasi.</p>
-</div>
-</article>
-<article class="benefit-card">
-<div class="icon-box">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-<path d="M4 20V9l8-5 8 5v11M2.5 20h19M8 20v-6h8v6">
-</path>
-</svg>
-</div>
-<div>
-<h3 class="display">Ringkasan lintas cabang</h3>
-<p>Owner dapat memantau ringkasan beberapa cabang dalam satu sistem; Admin dibatasi ke cabangnya.</p>
-</div>
-</article>
-</div>
-</div> </section>
-<section class="modules section" id="modul">
-<div class="container">
-<div class="center-heading">
-<h2 class="display section-title">Enam modul untuk<br>operasional workshop.</h2>
-<p class="section-lead">Dari akses tim hingga rekap usaha, dirancang mengikuti kebutuhan workshop.</p>
-<a class="pill" href="#demo">Jadwalkan Demo 
-</a>
-</div>
-<div class="module-grid">
-<article class="feature-row">
-<div>
-<h3 class="display">Login, akun, dan cabang</h3>
-<p>Peran Owner dan Admin dengan cakupan akses sesuai cabang yang ditugaskan.</p>
-</div>
-</article>
-<article class="feature-row">
-<div>
-<h3 class="display">Kalkulator harga custom</h3>
-<p>Hitung estimasi berdasarkan bahan, ukuran, sablon, jumlah, dan master data usaha.</p>
-</div>
-</article>
-<article class="feature-row">
-<div>
-<h3 class="display">Pesanan dan pelanggan</h3>
-<p>Catat spesifikasi pesanan, tenggat, status pembayaran, dan piutang.</p>
-</div>
-</article>
-<article class="feature-row">
-<div>
-<h3 class="display">Pengadaan kaos per pesanan</h3>
-<p>Telusuri pembelian kaos polos dari pemasok untuk kebutuhan pesanan.</p>
-</div>
-</article>
-<article class="feature-row">
-<div>
-<h3 class="display">Invoice PDF dan WOP</h3>
-<p>Siapkan invoice PDF untuk pelanggan dan WOP tanpa nominal harga untuk tim produksi.</p>
-</div>
-</article>
-<article class="feature-row">
-<div>
-<h3 class="display">Dashboard dan rekap</h3>
-<p>Lihat rekap penjualan, piutang, dan keuangan. Owner mengakses semua cabang; Admin mengakses cabang yang ditugaskan.</p>
-</div>
-</article>
-</div>
-</div>
-</section>
-<section class="case-section" id="studi-kasus"> <div class="container case-wrap">
-<div class="case-copy">
-<div class="case-label">
-<span>
-</span> Pilot partner</div>
-<h2 class="display section-title">Duta Media sebagai<br>pilot partner pertama.</h2>
-<p>Duta Media Sablon &amp; Konveksi di Yogyakarta menjadi early adopter pertama. Kebutuhan operasional dan alur cabangnya menjadi salah satu konteks pengembangan serta validasi PrintCraft.</p>
-<div class="case-tags">
-<span>Cabang Pusat</span>
-<span>Cabang Sleman/UGM</span>
-</div>
-</div>
-<div class="case-card">
-<div class="case-card-top">
-<div class="case-emblem">DM</div>
-<span class="case-status">
-<i>
-</i> Pilot partner</span>
-</div>
-<h3 class="display">Duta Media<br>Sablon &amp; Konveksi</h3>
-<p class="case-place">
-<span>⌖</span> Yogyakarta</p>
-<div class="case-divider">
-</div>
-<div class="case-bottom">
-<span>Konteks uji kebutuhan</span>
-<b>Multi-cabang</b>
-</div>
-</div>
-</div> </section>
-<section class="section channels"> <div class="container">
-<div class="channels-head">
-<h2 class="display section-title">Terhubung dengan kanal yang sudah dipakai tim.</h2>
-<p class="section-lead">PrintCraft dirancang untuk mendukung pengiriman dokumen dan akses akun melalui kanal yang familier. Ketersediaan integrasi mengikuti konfigurasi aplikasi.</p>
-</div>
-<div class="channel-grid">
-<article class="channel-card">
-<div class="channel-symbol wa-symbol">◉</div>
-<h3 class="display">WhatsApp</h3>
-<p>Pengiriman invoice atau informasi pesanan mengikuti konfigurasi layanan.</p>
-<span class="channel-foot">Memerlukan layanan pihak ketiga</span>
-</article>
-<article class="channel-card">
-<div class="channel-symbol mail-symbol">@</div>
-<h3 class="display">Email</h3>
-<p>Pengiriman invoice dan email sistem sesuai konfigurasi aplikasi.</p>
-<span class="channel-foot">Memerlukan konfigurasi email</span>
-</article>
-<article class="channel-card">
-<div class="channel-symbol pdf-symbol">PDF</div>
-<h3 class="display">Dokumen PDF</h3>
-<p>Invoice dan WOP dirancang untuk diunduh atau dicetak.</p>
-<span class="channel-foot">WOP tanpa nominal harga</span>
-</article>
-</div>
-</div> </section>
-<section class="section pricing" id="harga"> <div class="container">
-<div class="pricing-head">
-<p class="eyebrow">Rancangan penawaran</p>
-<h2 class="display section-title">Pilih paket sesuai skala workshop.</h2>
-<p class="section-lead">Ruang lingkup dan penawaran dibicarakan bersama tim. Harga resmi belum ditetapkan di halaman ini.</p>
-</div>
-<div class="pricing-grid">
-<article class="price-card">
-<div class="price-top">
-</div>
-<h3 class="display">Starter</h3>
-<p>Untuk usaha dengan satu cabang yang ingin merapikan alur pesanan custom.</p>
-<div class="price-rule">
-</div>
-<b class="price-label">Hubungi untuk Penawaran</b>
-<small>Akses Early Adopter dapat dibicarakan</small>
-<a class="pill pill-dark" href="#demo">Tanyakan Paket</a>
-</article>
-<article class="price-card recommended">
-<div class="price-top">
-</div>
-<h3 class="display">Growth</h3>
-<p>Untuk usaha yang perlu mengelola beberapa cabang dalam alur operasional.</p>
-<div class="price-rule">
-</div>
-<b class="price-label">Hubungi untuk Penawaran</b>
-<small>Ruang lingkup dibahas sesuai kebutuhan</small>
-<a class="pill" href="#demo">Tanyakan Paket</a>
-</article>
-<article class="price-card">
-<div class="price-top">
-</div>
-<h3 class="display">Custom</h3>
-<p>Untuk jaringan workshop atau kebutuhan penyesuaian alur kerja.</p>
-<div class="price-rule">
-</div>
-<b class="price-label">Hubungi untuk Penawaran</b>
-<small>Detail disepakati bersama tim</small>
-<a class="pill pill-dark" href="#demo">Tanyakan Paket</a>
-</article>
-</div>
-<p class="pricing-note">Nama paket ini merupakan rancangan penawaran, bukan daftar fitur atau tarif resmi.</p>
-</div> </section>
-<div class="closing-wrap">
-<section class="section demo-section" id="demo">
-<div class="container demo-inner">
-<div class="demo-copy">
-<h2 class="display section-title">Lihat bagaimana PrintCraft bisa masuk ke alur kerja workshop Anda.</h2>
-<p>Ceritakan kebutuhan usaha Anda kepada tim ThreadKarsa dan jadwalkan demo PrintCraft.</p>
-<div class="demo-direct">
-<span class="demo-direct-icon">↗</span>
-<div>
-<b>Hubungi tim ThreadKarsa</b>
-<small>WhatsApp <span class="tabular">089562115641</span> · Yogyakarta</small>
-</div>
-</div>
-<a class="pill demo-open" href="#demo-form">Jadwalkan Demo 
-</a>
-</div>
-<div class="demo-form-card">
-<div class="form-heading">
-<div>
-<h3 class="display">Jadwalkan Demo</h3>
-<p>Isi singkat, lanjutkan percakapan di WhatsApp.</p>
-</div>
-</div>
-<form id="demo-form">
-<label>Nama<input name="nama" type="text" autocomplete="name" placeholder="Nama Anda" required minlength="2">
-</label>
-<label>Nama usaha<input name="usaha" type="text" autocomplete="organization" placeholder="Nama usaha sablon / konveksi" required minlength="2">
-</label>
-<label>Jumlah cabang<select name="cabang" required>
-<option value="" disabled selected>Pilih jumlah cabang</option>
-<option>1 cabang</option>
-<option>2 cabang</option>
-<option>3–5 cabang</option>
-<option>Lebih dari 5 cabang</option>
-</select>
-</label>
-<label>Nomor WhatsApp<input name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="Contoh: 08xxxxxxxxxx" required pattern="[+0-9 ()-]{8,20}">
-</label>
-<button class="pill form-submit" type="submit">Lanjut ke WhatsApp 
-</button>
-<p class="form-disclaimer">Tombol akan membuka WhatsApp untuk mengirim pesan ke tim ThreadKarsa.</p>
-<p class="form-error" id="form-error" role="alert" aria-live="polite">
-</p>
-<p class="form-email">Lebih nyaman lewat email? <a href="mailto:threadkarsa@gmail.com">threadkarsa@gmail.com</a>
-</p>
-</form>
-</div>
-</div>
-</section>
-<section class="faq-section" id="faq">
-<div class="container faq-layout">
-<div class="faq-heading">
-<h2 class="display section-title">Pertanyaan tentang PrintCraft.</h2>
-<p>Jawaban mengikuti ruang lingkup yang tertulis pada dokumen kebutuhan PrintCraft.</p>
-<a href="mailto:threadkarsa@gmail.com" class="faq-contact">Masih ada pertanyaan? <b>Email tim ↗</b>
-</a>
-</div>
-<div class="faq-list">
-<details class="faq-item" open>
-<summary>
-<span>Apakah PrintCraft aplikasi kasir retail?</span>
-<span class="faq-plus" aria-hidden="true">
-</span>
-</summary>
-<div class="faq-answer">PrintCraft dirancang untuk alur pesanan custom usaha konveksi dan sablon: kalkulasi harga, pesanan, pengadaan kaos, invoice, WOP, dan rekap. Pengadaan kaos dicatat per pesanan; sistem tidak mengelola stok gudang.</div>
-</details>
-<details class="faq-item">
-<summary>
-<span>Apakah ada pembayaran online otomatis?</span>
-<span class="faq-plus" aria-hidden="true">
-</span>
-</summary>
-<div class="faq-answer">Tidak. Rancangan mencatat status pembayaran seperti DP atau Lunas dan sisa piutang. Pembayaran online dan verifikasi otomatis tidak termasuk dalam ruang lingkup.</div>
-</details>
-<details class="faq-item">
-<summary>
-<span>Apakah perlu memasang aplikasi?</span>
-<span class="faq-plus" aria-hidden="true">
-</span>
-</summary>
-<div class="faq-answer">PrintCraft dirancang untuk digunakan lewat browser di komputer atau smartphone. Aplikasi terpasang dan mode offline tidak termasuk; koneksi internet diperlukan.</div>
-</details>
-<details class="faq-item">
-<summary>
-<span>Bagaimana jika WhatsApp atau email sedang bermasalah?</span>
-<span class="faq-plus" aria-hidden="true">
-</span>
-</summary>
-<div class="faq-answer">Pengiriman bergantung pada layanan pihak ketiga dan data tujuan. Dokumen kebutuhan menyebut invoice PDF dapat diunduh atau dicetak manual sebagai cadangan.</div>
-</details>
-<details class="faq-item">
-<summary>
-<span>Apakah nominal harga terlihat di WOP?</span>
-<span class="faq-plus" aria-hidden="true">
-</span>
-</summary>
-<div class="faq-answer">Tidak. Work Order Production ditujukan sebagai acuan PIC produksi dan dirancang tanpa nominal harga.</div>
-</details>
-<details class="faq-item">
-<summary>
-<span>Apakah PrintCraft sudah multi-tenant untuk pendaftaran mandiri?</span>
-<span class="faq-plus" aria-hidden="true">
-</span>
-</summary>
-<div class="faq-answer">Dokumen proyek menggambarkan sistem internal dengan peran Owner dan Admin untuk usaha pilot. Pendaftaran mandiri multi-tenant belum dipastikan sebagai fitur yang tersedia.</div>
-</details>
-</div>
-</div>
-</section>
-</div>
+  <!-- 1. Split SaaS Hero -->
+  <section class="hero" id="beranda">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1>
+          ThreadKarsa Membangun SaaS untuk
+          <span class="hero-accent">Sablon &amp; Konveksi.</span>
+        </h1>
+        <p class="hero-lead">
+          Startup sistem operasional berbasis web untuk usaha Indonesia. Layanan pertama kami, <strong>PrintCraft</strong>, merapikan hitung harga custom, pesanan, pengadaan kaos, invoice, WOP, dan rekap cabang dalam satu platform.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demo">Jadwalkan Demo</a>
+          <a class="btn btn-outline" href="#printcraft">Lihat PrintCraft</a>
+        </div>
+        <div class="hero-trust">
+          <span>Pilot partner pertama: <strong>Duta Media</strong></span>
+          <span class="trust-sep" aria-hidden="true"></span>
+          <span>Yogyakarta</span>
+          <span class="trust-sep" aria-hidden="true"></span>
+          <span>Akses via browser</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Ilustrasi antarmuka PrintCraft dari ThreadKarsa">
+        <div class="saas-window">
+          <div class="saas-topbar">
+            <span class="saas-brand">
+              <span class="mini-mark" aria-hidden="true">P</span>
+              PrintCraft Workspace
+            </span>
+            <span class="saas-pill-note">Ilustrasi</span>
+          </div>
+          <div class="saas-body">
+            <aside class="saas-sidebar" aria-hidden="true">
+              <span class="active">Ringkasan</span>
+              <span>Kalkulator</span>
+              <span>Pesanan</span>
+              <span>Pengadaan</span>
+              <span>Invoice &amp; WOP</span>
+              <span>Cabang</span>
+            </aside>
+            <div class="saas-main">
+              <div class="saas-main-head">
+                <b>Ringkasan cabang</b>
+                <small>Data contoh</small>
+              </div>
+              <div class="saas-metrics">
+                <div class="saas-metric">
+                  <small>Pesanan aktif</small>
+                  <strong class="tabular">18</strong>
+                </div>
+                <div class="saas-metric highlight">
+                  <small>Menunggu DP</small>
+                  <strong class="tabular">04</strong>
+                </div>
+                <div class="saas-metric">
+                  <small>Cabang</small>
+                  <strong class="tabular">02</strong>
+                </div>
+              </div>
+              <div class="saas-orders">
+                <div class="saas-order-row">
+                  <div>
+                    <b>Kaos komunitas · 48 pcs</b>
+                    <small>Pengadaan kaos terkait pesanan</small>
+                  </div>
+                  <span class="status-chip">Diproses</span>
+                </div>
+                <div class="saas-order-row">
+                  <div>
+                    <b>Seragam workshop</b>
+                    <small>Invoice &amp; WOP disiapkan</small>
+                  </div>
+                  <span class="status-chip warn">Menunggu</span>
+                </div>
+                <div class="saas-order-row">
+                  <div>
+                    <b>Kaos acara kampus</b>
+                    <small>Cabang Sleman/UGM</small>
+                  </div>
+                  <span class="status-chip">DP tercatat</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-float-card" aria-hidden="true">
+          <span class="float-icon">✓</span>
+          <div>
+            <b>WOP-CONTOH-001 siap cetak</b>
+            <small>Tanpa nominal harga untuk tim produksi</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ThreadKarsa About & Ecosystem (1 active SaaS service now) -->
+  <section class="section" id="layanan">
+    <div class="container">
+      <div class="about-center">
+        <h2>Tentang ThreadKarsa</h2>
+        <p>Startup sistem operasional berbasis web yang membantu usaha Indonesia meninggalkan catatan manual yang terpencar. Saat ini kami berfokus penuh pada layanan pertama kami, <strong>PrintCraft</strong>.</p>
+        <div class="about-figures" aria-hidden="true">
+          <div class="fig fig-sm fig-muted"><i class="fig-head"></i><i class="fig-body"></i></div>
+          <div class="fig fig-md fig-violet"><i class="fig-head"></i><i class="fig-body"></i></div>
+          <div class="fig fig-lg fig-grad"><i class="fig-head"></i><i class="fig-body"></i></div>
+          <div class="fig fig-md fig-violet"><i class="fig-head"></i><i class="fig-body"></i></div>
+          <div class="fig fig-sm fig-muted"><i class="fig-head"></i><i class="fig-body"></i></div>
+        </div>
+      </div>
+      <div class="ecosystem-grid">
+        <article class="eco-card featured">
+          <span class="eco-status">Layanan aktif</span>
+          <h3>PrintCraft</h3>
+          <p>Sistem manajemen internal berbasis web untuk usaha sablon dan konveksi. Membantu Owner dan Admin menghitung harga custom, mencatat pesanan, melacak pengadaan kaos, menyiapkan invoice PDF serta WOP, hingga memantau rekap lintas cabang.</p>
+          <ul class="eco-points">
+            <li>Kalkulator harga custom</li>
+            <li>Pesanan &amp; piutang</li>
+            <li>Pengadaan per pesanan</li>
+            <li>Invoice &amp; WOP</li>
+            <li>Multi-cabang</li>
+          </ul>
+          <div class="eco-actions">
+            <a class="btn btn-primary btn-sm" href="#printcraft">Jelajahi PrintCraft</a>
+            <a class="btn btn-outline btn-sm" href="http://127.0.0.1:8000/login" target="_blank" rel="noopener noreferrer">Buka Portal PrintCraft ↗</a>
+          </div>
+        </article>
+        <article class="eco-card upcoming">
+          <span class="eco-status">Segera hadir</span>
+          <h3>Layanan berikutnya</h3>
+          <p>ThreadKarsa terus mengembangkan solusi SaaS operasional untuk kebutuhan usaha jasa dan produksi lainnya. Punya kebutuhan operasional serupa yang ingin didiskusikan?</p>
+          <a class="btn btn-outline btn-sm" href="#demo">Diskusikan kebutuhan</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Interactive PrintCraft Showcase -->
+  <section class="section section-soft" id="printcraft">
+    <div class="container">
+      <div class="section-head centered">
+        <h2>Lihat alur kerja PrintCraft secara langsung.</h2>
+        <p>Pilih tab di bawah untuk melihat bagaimana satu pesanan berjalan dari estimasi harga hingga rekap cabang.</p>
+      </div>
+      <div class="tabs-wrap">
+        <div class="feature-tabs" role="tablist" aria-label="Jelajahi fitur PrintCraft">
+          <button id="tab-harga" role="tab" aria-selected="true" aria-controls="feature-panel" data-feature="harga">Kalkulasi</button>
+          <button id="tab-pesanan" role="tab" aria-selected="false" aria-controls="feature-panel" tabindex="-1" data-feature="pesanan">Pesanan</button>
+          <button id="tab-dokumen" role="tab" aria-selected="false" aria-controls="feature-panel" tabindex="-1" data-feature="dokumen">Dokumen</button>
+          <button id="tab-rekap" role="tab" aria-selected="false" aria-controls="feature-panel" tabindex="-1" data-feature="rekap">Rekap</button>
+        </div>
+      </div>
+
+      <div class="showcase-panel" id="feature-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-harga">
+        <div class="showcase-copy">
+          <h3 id="feature-title">Harga custom, lebih terstruktur.</h3>
+          <p id="feature-description">Hitung estimasi dari bahan, ukuran, jenis sablon, jumlah, dan biaya kaos berdasarkan master data yang diatur Owner.</p>
+          <a class="btn btn-primary btn-sm" href="#modul">Lihat semua modul</a>
+        </div>
+        <div class="calc-card" aria-label="Ilustrasi panel fitur PrintCraft">
+          <div class="calc-head">
+            <span class="calc-head-title">
+              <span class="mini-mark" aria-hidden="true">P</span>
+              <span id="visual-title">Kalkulator harga</span>
+            </span>
+            <span class="calc-sample">Ilustrasi</span>
+          </div>
+          <div class="calc-grid">
+            <div class="calc-field">
+              <small id="visual-label-a">Bahan kaos</small>
+              <strong id="visual-value-a">Cotton combed</strong>
+            </div>
+            <div class="calc-field">
+              <small id="visual-label-b">Jenis sablon</small>
+              <strong id="visual-value-b">Sablon custom</strong>
+            </div>
+            <div class="calc-field">
+              <small id="visual-label-c">Jumlah pesanan</small>
+              <strong id="visual-value-c">48 pcs</strong>
+            </div>
+          </div>
+          <div class="calc-result">
+            <span id="visual-label-d">Komponen pesanan</span>
+            <b id="visual-value-d">Siap dihitung</b>
+          </div>
+          <small class="calc-note" id="feature-chip">Mengikuti master data usaha · bukan penawaran harga</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Invoice vs WOP Comparison -->
+  <section class="section" id="perbedaan">
+    <div class="container">
+      <div class="section-head">
+        <h2>Pisahkan dokumen pelanggan dan dokumen produksi.</h2>
+        <p>PrintCraft membedakan dengan jelas informasi yang dikirim ke pelanggan dan instruksi kerja yang dipegang tim produksi.</p>
+      </div>
+      <div class="compare-grid">
+        <article class="doc-card">
+          <h3>Invoice PDF</h3>
+          <p class="doc-audience">Untuk pelanggan</p>
+          <ul class="doc-list">
+            <li><span class="doc-dot" aria-hidden="true"></span><span>Memuat rincian pesanan, jumlah, dan nominal harga sesuai kesepakatan.</span></li>
+            <li><span class="doc-dot" aria-hidden="true"></span><span>Mencatat status pembayaran seperti DP, cicilan, atau lunas beserta sisa piutang.</span></li>
+            <li><span class="doc-dot" aria-hidden="true"></span><span>Dapat diunduh atau dicetak sebagai cadangan saat kanal pengiriman bermasalah.</span></li>
+          </ul>
+        </article>
+        <article class="doc-card production">
+          <h3>Work Order Production (WOP)</h3>
+          <p class="doc-audience">Untuk tim produksi</p>
+          <ul class="doc-list">
+            <li><span class="doc-dot" aria-hidden="true"></span><span>Menampilkan spesifikasi bahan, ukuran, sablon, jumlah, dan tenggat produksi.</span></li>
+            <li><span class="doc-dot" aria-hidden="true"></span><span>Dirancang tanpa nominal harga agar fokus pada eksekusi pekerjaan workshop.</span></li>
+            <li><span class="doc-dot" aria-hidden="true"></span><span>Siap dicetak sebagai acuan langsung PIC produksi di lapangan.</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. How SaaS Works -->
+  <section class="section section-soft" id="cara-kerja">
+    <div class="container">
+      <div class="section-head centered">
+        <h2>Cara mulai memakai PrintCraft.</h2>
+        <p>Berjalan lewat browser tanpa instalasi aplikasi di komputer atau smartphone tim Anda.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-num">1</span>
+          <h3>Diskusi kebutuhan</h3>
+          <p>Ceritakan alur pesanan, jumlah cabang, dan kendala harian workshop Anda.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">2</span>
+          <h3>Atur master data</h3>
+          <p>Owner menentukan daftar bahan, ukuran, jenis sablon, dan cabang aktif.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">3</span>
+          <h3>Jalankan pesanan</h3>
+          <p>Catat pesanan, kaitkan pengadaan kaos, lalu siapkan invoice dan WOP.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">4</span>
+          <h3>Pantau rekap</h3>
+          <p>Lihat penjualan dan piutang per cabang sesuai peran Owner atau Admin.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Six Modules -->
+  <section class="section" id="modul">
+    <div class="container">
+      <div class="section-head">
+        <h2>Enam modul operasional workshop.</h2>
+        <p>Dirancang mengikuti kebutuhan sehari-hari usaha sablon dan konveksi, bukan aplikasi kasir retail.</p>
+      </div>
+      <div class="module-grid">
+        <article class="module-card">
+          <h3>Login, akun, dan cabang</h3>
+          <p>Peran Owner mengakses semua cabang; Admin dibatasi ke cabang yang ditugaskan.</p>
+        </article>
+        <article class="module-card">
+          <h3>Kalkulator harga custom</h3>
+          <p>Estimasi berdasarkan bahan, ukuran, sablon, jumlah, dan biaya kaos dari master data.</p>
+        </article>
+        <article class="module-card">
+          <h3>Pesanan dan pelanggan</h3>
+          <p>Simpan spesifikasi, tenggat pengerjaan, status pembayaran, dan sisa piutang.</p>
+        </article>
+        <article class="module-card">
+          <h3>Pengadaan kaos per pesanan</h3>
+          <p>Kaitkan pembelian kaos polos dari pemasok langsung ke pesanan terkait.</p>
+        </article>
+        <article class="module-card">
+          <h3>Invoice PDF dan WOP</h3>
+          <p>Dokumen invoice untuk pelanggan dan WOP tanpa nominal harga untuk produksi.</p>
+        </article>
+        <article class="module-card">
+          <h3>Dashboard dan rekap</h3>
+          <p>Pantau ringkasan pesanan aktif, piutang, dan laporan keuangan lintas cabang.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Pilot Partner -->
+  <section class="section section-soft" id="studi-kasus">
+    <div class="container">
+      <div class="case-box">
+        <div>
+          <h2>Duta Media sebagai pilot partner pertama.</h2>
+          <p>Duta Media Sablon &amp; Konveksi di Yogyakarta menjadi early adopter pertama PrintCraft. Alur kerja dan kebutuhan lintas cabangnya menjadi konteks nyata dalam pengembangan sistem.</p>
+          <div class="case-tags">
+            <span>Cabang Pusat</span>
+            <span>Cabang Sleman/UGM</span>
+          </div>
+          <div class="case-actions">
+            <a class="btn btn-primary btn-sm" href="http://127.0.0.1:8000/" target="_blank" rel="noopener noreferrer">Lihat Website Duta Media ↗</a>
+            <a class="btn btn-outline btn-sm" href="http://127.0.0.1:8000/login" target="_blank" rel="noopener noreferrer">Login PrintCraft</a>
+          </div>
+        </div>
+        <div class="case-profile">
+          <div class="case-emblem" aria-hidden="true">DM</div>
+          <h3>Duta Media Sablon &amp; Konveksi</h3>
+          <p class="case-loc">Yogyakarta, Indonesia</p>
+          <div class="case-meta">
+            <span>Konteks validasi</span>
+            <b>Operasional multi-cabang</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. SaaS Pricing Draft (Elevated center card + Compare Features) -->
+  <section class="section" id="paket">
+    <div class="container">
+      <div class="section-head centered">
+        <h2>Paket PrintCraft</h2>
+        <p>Pilih cakupan sesuai jumlah cabang workshop Anda. Tarif resmi dibicarakan bersama tim ThreadKarsa.</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <h3>Starter</h3>
+          <strong class="price-display">Penawaran</strong>
+          <small class="price-sub">per diskusi kebutuhan</small>
+          <p class="price-desc">Untuk workshop satu cabang yang ingin merapikan catatan pesanan custom.</p>
+          <a class="btn btn-outline btn-sm" href="#demo">Mulai dengan Starter</a>
+        </article>
+        <article class="price-card recommended">
+          <span class="popular-badge">Paling Sesuai</span>
+          <h3>Growth</h3>
+          <strong class="price-display">Penawaran</strong>
+          <small class="price-sub">skema multi-cabang</small>
+          <p class="price-desc">Untuk usaha yang mengelola beberapa cabang dalam satu alur kerja terpusat.</p>
+          <a class="btn btn-primary btn-sm" href="#demo">Mulai dengan Growth</a>
+        </article>
+        <article class="price-card">
+          <h3>Custom</h3>
+          <strong class="price-display">Penawaran</strong>
+          <small class="price-sub">ruang lingkup khusus</small>
+          <p class="price-desc">Untuk jaringan workshop yang memerlukan penyesuaian alur dan pendampingan.</p>
+          <a class="btn btn-outline btn-sm" href="#demo">Diskusikan Custom</a>
+        </article>
+      </div>
+
+      <div class="compare-features">
+        <h3 class="compare-title">Bandingkan Fitur</h3>
+        <div class="compare-matrix">
+          <div class="compare-col">
+            <h4>Starter</h4>
+            <ul>
+              <li>1 cabang aktif</li>
+              <li>Kalkulator harga custom</li>
+              <li>Pencatatan pesanan &amp; DP</li>
+              <li>Invoice PDF pelanggan</li>
+              <li>WOP tanpa nominal harga</li>
+            </ul>
+          </div>
+          <div class="compare-col featured">
+            <h4>Growth</h4>
+            <ul>
+              <li>Multi-cabang aktif</li>
+              <li>Peran Owner &amp; Admin cabang</li>
+              <li>Pengadaan kaos per pesanan</li>
+              <li>Rekap penjualan &amp; piutang</li>
+              <li>Semua fitur Starter</li>
+            </ul>
+          </div>
+          <div class="compare-col">
+            <h4>Custom</h4>
+            <ul>
+              <li>Penyesuaian alur kerja</li>
+              <li>Konfigurasi master data khusus</li>
+              <li>Pendampingan tim awal</li>
+              <li>Skema sesuai kebutuhan</li>
+              <li>Semua fitur Growth</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="pricing-note">Nama dan cakupan paket di atas adalah rancangan penawaran, bukan tarif atau fitur final.</p>
+    </div>
+  </section>
+
+  <!-- 9. Contact & Demo Form (Clean 2-column light layout) -->
+  <section class="section section-soft" id="demo">
+    <div class="container demo-light-grid">
+      <div class="demo-visual-col">
+        <div class="demo-art-card" aria-hidden="true">
+          <div class="demo-art-figures">
+            <div class="art-pillar p1"></div>
+            <div class="art-pillar p2"></div>
+            <div class="art-pillar p3"></div>
+            <div class="art-phone">
+              <span class="mini-mark">T</span>
+              <b>PrintCraft</b>
+              <small>Demo via WA</small>
+            </div>
+          </div>
+        </div>
+        <div class="demo-direct-info">
+          <div class="info-line"><span>WhatsApp</span><b>089562115641</b></div>
+          <div class="info-line"><span>Email</span><b>threadkarsa@gmail.com</b></div>
+          <div class="info-line"><span>Lokasi</span><b>Yogyakarta, Indonesia</b></div>
+        </div>
+      </div>
+      <div class="demo-form-col">
+        <h2>Jadwalkan Demo</h2>
+        <p>Ceritakan kebutuhan workshop Anda, lalu lanjutkan percakapan langsung dengan tim ThreadKarsa di WhatsApp.</p>
+        <form id="demo-form" class="demo-form">
+          <label>Nama
+            <input name="nama" type="text" autocomplete="name" placeholder="Nama lengkap" required minlength="2">
+          </label>
+          <label>Nama usaha
+            <input name="usaha" type="text" autocomplete="organization" placeholder="Contoh: Duta Media" required minlength="2">
+          </label>
+          <label>Jumlah cabang
+            <select name="cabang" required>
+              <option value="" disabled selected>Pilih jumlah cabang</option>
+              <option>1 cabang</option>
+              <option>2 cabang</option>
+              <option>3–5 cabang</option>
+              <option>Lebih dari 5 cabang</option>
+            </select>
+          </label>
+          <label>Nomor WhatsApp
+            <input name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="Contoh: 08xxxxxxxxxx" required pattern="[+0-9 ()-]{8,20}">
+          </label>
+          <button class="btn btn-primary" type="submit">Lanjut ke WhatsApp</button>
+          <p class="form-hint">Tombol membuka WhatsApp untuk mengirim pesan ke tim ThreadKarsa.</p>
+          <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+          <p class="form-email">Lebih nyaman lewat email? <a href="mailto:threadkarsa@gmail.com">threadkarsa@gmail.com</a></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FAQ -->
+  <section class="section section-soft" id="faq">
+    <div class="container faq-layout">
+      <div>
+        <h2>Pertanyaan yang sering diajukan.</h2>
+        <p>Jawaban mengikuti ruang lingkup yang tertulis pada dokumen kebutuhan PrintCraft.</p>
+        <a href="mailto:threadkarsa@gmail.com" class="faq-contact">Masih ada pertanyaan? Email tim</a>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>
+            <span>Apakah PrintCraft aplikasi kasir retail?</span>
+            <span class="faq-plus" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer">PrintCraft dirancang untuk alur pesanan custom usaha konveksi dan sablon: kalkulasi harga, pesanan, pengadaan kaos, invoice, WOP, dan rekap. Pengadaan kaos dicatat per pesanan; sistem tidak mengelola stok gudang.</div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span>Apakah ada pembayaran online otomatis?</span>
+            <span class="faq-plus" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer">Tidak. Rancangan mencatat status pembayaran seperti DP atau Lunas dan sisa piutang. Pembayaran online dan verifikasi otomatis tidak termasuk dalam ruang lingkup.</div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span>Apakah perlu memasang aplikasi?</span>
+            <span class="faq-plus" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer">PrintCraft dirancang untuk digunakan lewat browser di komputer atau smartphone. Aplikasi terpasang dan mode offline tidak termasuk; koneksi internet diperlukan.</div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span>Bagaimana jika WhatsApp atau email sedang bermasalah?</span>
+            <span class="faq-plus" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer">Pengiriman bergantung pada layanan pihak ketiga dan data tujuan. Dokumen kebutuhan menyebut invoice PDF dapat diunduh atau dicetak manual sebagai cadangan.</div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span>Apakah nominal harga terlihat di WOP?</span>
+            <span class="faq-plus" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer">Tidak. Work Order Production ditujukan sebagai acuan PIC produksi dan dirancang tanpa nominal harga.</div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span>Apakah PrintCraft sudah multi-tenant untuk pendaftaran mandiri?</span>
+            <span class="faq-plus" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer">Dokumen proyek menggambarkan sistem internal dengan peran Owner dan Admin untuk usaha pilot. Pendaftaran mandiri multi-tenant belum dipastikan sebagai fitur yang tersedia.</div>
+        </details>
+      </div>
+    </div>
+  </section>
 </main>
+
 <footer class="site-footer">
-<div class="container">
-<div class="footer-top">
-<div class="footer-brand-col">
-<a class="brand footer-brand" href="#beranda">
-<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path fill="#ffffff" fill-rule="evenodd" d="M9 10h30v7H27.5v21h-7V17H9z"/></svg></span>
-<span>Thread<span class="brand-light">Karsa</span>
-</span>
-</a>
-<p>Membangun software operasional<br>untuk usaha Indonesia.</p>
-<span class="footer-product">Produk unggulan <b>PrintCraft</b>
-</span>
-</div>
-<div class="footer-nav">
-<div>
-<b>Jelajahi</b>
-<a href="#fitur">Fitur</a>
-<a href="#solusi">Solusi</a>
-<a href="#studi-kasus">Studi Kasus</a>
-</div>
-<div>
-<b>Informasi</b>
-<a href="#harga">Harga</a>
-<a href="#faq">FAQ</a>
-<a href="#demo">Jadwalkan Demo</a>
-</div>
-<div>
-<b>Hubungi</b>
-<a href="https://wa.me/6289562115641" target="_blank" rel="noreferrer">WhatsApp · 089562115641</a>
-<a href="mailto:threadkarsa@gmail.com">threadkarsa@gmail.com</a>
-<span>Yogyakarta</span>
-</div>
-</div>
-</div>
-<div class="footer-bottom">
-<span>© 2026 ThreadKarsa · PrintCraft</span>
-<span>Dikembangkan di Yogyakarta <i>
-</i>
-</span>
-</div>
-</div>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#beranda">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" focusable="false">
+              <rect width="48" height="48" rx="12" fill="url(#tk-logo-grad)"/>
+              <path fill="#ffffff" d="M8 9h32v8H28.5v22h-9V17H8Z"/>
+            </svg>
+          </span>
+          <span class="brand-wordmark">ThreadKarsa<small>SaaS Operasional</small></span>
+        </a>
+        <p>Startup sistem operasional berbasis web untuk usaha Indonesia. Layanan pertama: <strong>PrintCraft</strong>.</p>
+      </div>
+      <div class="footer-col">
+        <b>Layanan</b>
+        <a href="#layanan">Tentang ThreadKarsa</a>
+        <a href="#printcraft">PrintCraft</a>
+        <a href="http://127.0.0.1:8000/login" target="_blank" rel="noopener noreferrer">Portal PrintCraft ↗</a>
+        <a href="http://127.0.0.1:8000/" target="_blank" rel="noopener noreferrer">Website Duta Media ↗</a>
+      </div>
+      <div class="footer-col">
+        <b>Informasi</b>
+        <a href="#studi-kasus">Pilot Partner</a>
+        <a href="#paket">Paket</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <b>Hubungi</b>
+        <a href="https://wa.me/6289562115641" target="_blank" rel="noreferrer">WhatsApp · 089562115641</a>
+        <a href="mailto:threadkarsa@gmail.com">threadkarsa@gmail.com</a>
+        <span>Yogyakarta</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ThreadKarsa · PrintCraft</span>
+      <span>Dikembangkan di Yogyakarta</span>
+    </div>
+  </div>
 </footer>
 </body>
 </html>
