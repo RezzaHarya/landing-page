@@ -219,7 +219,6 @@ export default function App() {
                   <b>PrintCraft</b>
                   <small>Sistem operasional untuk usaha sablon dan konveksi</small>
                 </span>
-                <span className="product-option-arrow" aria-hidden="true">&rarr;</span>
               </a>
             </div>
           </div>
@@ -277,8 +276,8 @@ export default function App() {
           <h2>Hubungi ThreadKarsa</h2>
           <p>Ceritakan alur kerja yang ingin dirapikan. Tim kami akan membantu membahas langkah yang cocok untuk usaha Anda.</p>
           <div className="contact-detail-list">
-            <a className="contact-detail-card" href="mailto:threadkarsa@gmail.com"><span className="contact-detail-mark" aria-hidden="true">@</span><span><small>EMAIL</small><b>threadkarsa@gmail.com</b><em>Kirim pertanyaan lewat email</em></span><span className="contact-detail-arrow" aria-hidden="true">↗</span></a>
-            <a className="contact-detail-card" href="https://wa.me/6289562115641" target="_blank" rel="noreferrer"><span className="contact-detail-mark contact-whatsapp" aria-hidden="true">WA</span><span><small>WHATSAPP</small><b>Hubungi tim ThreadKarsa</b><em>Diskusikan kebutuhan usaha Anda</em></span><span className="contact-detail-arrow" aria-hidden="true">↗</span></a>
+            <a className="contact-detail-card" href="mailto:threadkarsa@gmail.com"><span className="contact-detail-mark" aria-hidden="true">@</span><span><small>EMAIL</small><b>threadkarsa@gmail.com</b><em>Kirim pertanyaan lewat email</em></span></a>
+            <a className="contact-detail-card" href="https://wa.me/6289562115641" target="_blank" rel="noreferrer"><span className="contact-detail-mark contact-whatsapp" aria-hidden="true">WA</span><span><small>WHATSAPP</small><b>Hubungi tim ThreadKarsa</b><em>Diskusikan kebutuhan usaha Anda</em></span></a>
           </div>
         </div>
         <div className="contact-form-wrap">
@@ -299,6 +298,6 @@ export default function App() {
       </div>
       <div className="section-shell footer-bottom"><span>&copy; {new Date().getFullYear()} ThreadKarsa · Dibuat di Yogyakarta</span><span className="footer-bottom-note">Produk digital, dikembangkan bersama mitra usaha.</span></div>
     </footer>
-    {showBackToTop && <button className="back-to-top" type="button" aria-label="Kembali ke atas" title="Kembali ke atas" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><span aria-hidden="true">↑</span></button>}
+    {showBackToTop && <button className="back-to-top" type="button" aria-label="Kembali ke atas" title="Kembali ke atas" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><span>Atas</span></button>}
   </>;
 }
