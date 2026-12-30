@@ -245,6 +245,9 @@ html { scroll-behavior:smooth; scroll-padding-top:92px; }
 @media(prefers-reduced-motion:reduce) { .problem-list article,.workflow-grid article,.contact-detail-card,.contact-form-wrap { transition:none; } }
 .back-to-top { font-size:12px;letter-spacing:.02em; }
 
+/* These preview cards stay white in both site themes, so keep their text dark. */
+.dashboard-window,.float-note { color:#263248; }
+
 .nav-actions,.site-preferences { display:flex;align-items:center;gap:8px; }
 .preference-field { position:relative;display:inline-flex;align-items:center; }
 .preference-icon { position:absolute;left:8px;z-index:1;width:15px;height:15px;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none; }
