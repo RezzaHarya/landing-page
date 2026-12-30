@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { domAnimation, LazyMotion, MotionConfig, m } from 'motion/react';
 import brandMark from '../assets/threadkarsa-mark.png';
 
 import PrintCraftDemo from './PrintCraftDemo.jsx';
@@ -15,7 +16,7 @@ const faqs = [
 ];
 
 function ContactSection({ onSubmit, formMessage, product = false }) {
-  return <section className="contact-section section-shell" id="kontak">
+  return <m.section className="contact-section section-shell" id="kontak" initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: 0.42, ease: 'easeOut' }}>
     <div className="contact-intro">
       <h2>{product ? 'Tertarik mencoba PrintCraft?' : 'Hubungi ThreadKarsa'}</h2>
       <p>{product ? 'Kirim permintaan demo. Tim kami akan menghubungi Anda untuk membahas kebutuhan usaha.' : 'Kirim pertanyaan atau ceritakan kebutuhan usaha Anda.'}</p>
@@ -33,7 +34,7 @@ function ContactSection({ onSubmit, formMessage, product = false }) {
         <p className="form-message" aria-live="polite">{formMessage}</p>
       </form>
     </div>
-  </section>;
+  </m.section>;
 }
 
 export default function App() {
@@ -131,7 +132,7 @@ export default function App() {
     setFormMessage('WhatsApp terbuka. Kirim pesan untuk menghubungi ThreadKarsa.');
   };
 
-  return <div className="page-frame">
+  return <MotionConfig reducedMotion="user"><LazyMotion features={domAnimation}><div className="page-frame">
     <div className="frame-meta frame-meta-top"><span>#threadkarsa</span><span>Startup produk digital · Yogyakarta</span></div>
     <div className="page-paper">
     <a className="skip-link" href="#konten" onClick={event => {
@@ -179,24 +180,24 @@ export default function App() {
     <main id="konten" tabIndex={-1}>
       {isHome && <>
         <section className="hero section-shell company-hero" id="beranda" aria-labelledby="home-title">
-          <div className="hero-copy"><h1 id="home-title">Kami membangun <span>produk digital</span> untuk kebutuhan nyata.</h1><p>ThreadKarsa adalah tim startup yang merancang perangkat lunak dengan memahami pekerjaan sehari-hari orang dan bisnis yang menggunakannya.</p><div className="hero-actions"><a className="button button-blue hero-primary" href="#tentang">Kenali ThreadKarsa <span className="button-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg></span></a><a className="button button-outline" href="#kontak">Hubungi tim kami</a></div></div>
+          <m.div className="hero-copy" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.48, ease: 'easeOut' }}><h1 id="home-title">Kami membangun <span>produk digital</span> untuk kebutuhan nyata.</h1><p>ThreadKarsa adalah tim startup yang merancang perangkat lunak dengan memahami pekerjaan sehari-hari orang dan bisnis yang menggunakannya.</p><div className="hero-actions"><a className="button button-blue hero-primary" href="#tentang">Kenali ThreadKarsa <span className="button-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg></span></a><a className="button button-outline" href="#kontak">Hubungi tim kami</a></div></m.div>
           <div className="company-hero-art" aria-hidden="true">
-            <div className="hero-product-board">
+            <m.div className="hero-product-board" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.08, ease: 'easeOut' }}>
               <div className="hero-board-top"><span className="hero-board-mark">TK</span><span>ThreadKarsa <i>Product studio</i></span><b/></div>
               <div className="hero-board-heading"><span>Alur produk</span></div>
               <p>Mengubah kebutuhan menjadi produk yang berguna.</p>
               <div className="hero-board-flow"><span>Dengar</span><i/><span>Pahami</span><i/><span>Rancang</span><i/><span>Bangun</span></div>
               <div className="hero-board-bottom"><span><i/> Cara kami bekerja</span><b>Yogyakarta</b></div>
-            </div>
+            </m.div>
           </div>
         </section>
         <section className="company-section" id="tentang"><span className="section-kicker">Tentang ThreadKarsa</span><div className="company-section-grid"><h2>Produk digital yang berangkat dari kebutuhan nyata.</h2><p>ThreadKarsa adalah startup dari Yogyakarta yang membangun perangkat lunak untuk membantu pekerjaan sehari-hari terasa lebih jelas dan teratur.</p></div></section>
-        <section className="category-panel section-shell" id="arah" aria-labelledby="category-title"><h2 id="category-title">Yang membentuk cara kami bekerja</h2><div className="category-grid">
+        <m.section className="category-panel section-shell" id="arah" aria-labelledby="category-title" initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.16 }} transition={{ duration: 0.42, ease: 'easeOut' }}><h2 id="category-title">Yang membentuk cara kami bekerja</h2><div className="category-grid">
           <article className="category-card category-card-one"><h3>Dengar kebutuhan</h3><div className="category-art" aria-hidden="true"><svg viewBox="0 0 72 72"><path d="M13 18h36a9 9 0 0 1 9 9v13a9 9 0 0 1-9 9H31L18 60v-11a9 9 0 0 1-5-8V27a9 9 0 0 1 9-9Z"/><circle cx="27" cy="34" r="2"/><circle cx="36" cy="34" r="2"/><circle cx="45" cy="34" r="2"/></svg></div><small>Mulai dari keseharian</small></article>
           <article className="category-card category-card-two"><h3>Pahami masalah</h3><div className="category-art category-art-focus" aria-hidden="true"><svg viewBox="0 0 72 72"><circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="11"/><circle cx="32" cy="32" r="3"/><path d="m47 47 13 13"/></svg></div><small>Cari inti persoalan</small></article>
           <article className="category-card category-card-three"><h3>Rancang solusi</h3><div className="category-art category-art-build" aria-hidden="true"><svg viewBox="0 0 72 72"><rect x="13" y="14" width="20" height="20" rx="5"/><rect x="39" y="14" width="20" height="20" rx="5"/><rect x="13" y="40" width="20" height="20" rx="5"/><path d="M40 50h18m-7-7 7 7-7 7"/></svg></div><small>Buat alur yang jelas</small></article>
           <article className="category-card category-card-four"><h3>Kembangkan produk</h3><div className="category-art category-art-grow" aria-hidden="true"><svg viewBox="0 0 72 72"><path d="M14 53 30 37l10 9 18-22"/><path d="M43 24h15v15"/><circle cx="14" cy="53" r="3"/><circle cx="30" cy="37" r="3"/><circle cx="40" cy="46" r="3"/></svg></div><small>Perbaiki dari penggunaan</small></article>
-        </div></section>
+        </div></m.section>
         <section className="company-section company-approach" id="cara-kerja">
           <div className="section-heading"><span className="section-kicker">Cara kami membangun</span><h2>Kenali pendekatan ThreadKarsa</h2><a className="text-link" href="#kontak">Diskusi dengan tim</a></div>
           <ol className="approach-list">
@@ -207,14 +208,14 @@ export default function App() {
         </section>
       </>}
       {isProduct && <>
-        <header className="section-shell product-intro">
+        <m.header className="section-shell product-intro" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, ease: 'easeOut' }}>
           <h1>PrintCraft</h1>
           <p>Sistem web untuk usaha sablon dan konveksi. Kelola pesanan, pengadaan kaos, pembayaran, serta dokumen pelanggan dan produksi.</p>
           <div className="hero-actions product-actions">
             <a className="button button-blue" href="#kontak" onClick={scrollToContact}>Coba demo aplikasi</a>
             <a className="button button-outline" href={`${printCraftUrl}/#beranda`}>Masuk ke mitra</a>
           </div>
-        </header>
+        </m.header>
         <PrintCraftDemo locale="id" t={messages}/>
         <section className="section-shell product-details" aria-labelledby="details-title">
           <h2 id="details-title">Alur kerja di PrintCraft</h2>
@@ -248,5 +249,5 @@ export default function App() {
     {showBackToTop && <button className="back-to-top" type="button" aria-label="Kembali ke atas" title="Kembali ke atas" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><span aria-hidden="true">↑</span></button>}
     </div>
     <div className="frame-meta frame-meta-bottom"><span>Tim produk digital</span><span>{new Date().getFullYear()} · ThreadKarsa</span></div>
-  </div>;
+    </div></LazyMotion></MotionConfig>;
 }
