@@ -16,6 +16,10 @@ npm run build
 npm run preview
 ```
 
+## Motion
+
+Animasi antarmuka memakai paket `motion` di React untuk transisi masuk yang singkat. Preferensi reduced motion dari perangkat dihormati. Skill Motion dan konfigurasi MCP proyek dipasang lewat `npx motion-ai`.
+
 ## Struktur
 
 - `src/App.jsx`: halaman ThreadKarsa, profil produk, FAQ, dan formulir kolaborasi.

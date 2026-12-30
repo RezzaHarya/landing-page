@@ -1,4 +1,6 @@
 .taste-skill/
+.claude/
+.codex/skills/
 node_modules/
 dist/
 .DS_Store
