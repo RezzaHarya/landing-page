@@ -201,8 +201,10 @@ html { scroll-behavior:smooth; scroll-padding-top:92px; }
 @media(max-width:460px) { .company-footer { grid-template-columns:1fr 1fr;gap:25px 16px; }.footer-cta-card { grid-column:1/-1; }.back-to-top { right:14px;bottom:14px;width:44px;height:44px; } }
 
 .nav-actions,.site-preferences { display:flex;align-items:center;gap:8px; }
-.language-select,.theme-toggle { min-height:38px;padding:0 10px;border:1px solid #d6dce6;border-radius:9px;background:var(--page);color:var(--ink);font:inherit;font-size:12px;font-weight:700; }
-.language-select { max-width:145px; }
+.preference-field { position:relative;display:inline-flex;align-items:center; }
+.preference-icon { position:absolute;left:10px;z-index:1;width:15px;height:15px;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none; }
+.language-select,.theme-toggle { min-height:38px;padding:0 10px 0 31px;border:1px solid #d6dce6;border-radius:9px;background:var(--page);color:var(--ink);font:inherit;font-size:12px;font-weight:700; }
+.language-select { max-width:168px; }
 .theme-toggle { cursor:pointer; }
 .theme-toggle:hover,.language-select:hover { border-color:var(--blue); }
 .main-nav .site-preferences { display:none; }
