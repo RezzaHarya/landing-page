@@ -238,6 +238,46 @@ html { scroll-behavior:smooth; scroll-padding-top:92px; }
 .feature-top { justify-content:flex-start; }
 .feature-decoration,.carousel-mark i,.partner-card-mark span,.partner-card-arrow,.carousel-arrow { display:none!important; }
 .feature-card h3 { margin-top:38px; }
+
+/* A more distinctive ThreadKarsa rhythm: precise lines, warm thread accents, and a clear brand moment. */
+.hero { position:relative;isolation:isolate; }
+.hero::before { content:"";position:absolute;z-index:-1;top:4%;right:-4%;width:min(48vw,570px);aspect-ratio:1;border:1px solid rgb(36 82 232 / .08);border-radius:50%;background:repeating-radial-gradient(circle at center,transparent 0 21px,rgb(36 82 232 / .055) 22px,transparent 23px 41px);mask-image:radial-gradient(circle at center,#000 18%,transparent 73%);pointer-events:none; }
+.section-kicker::before { content:"";width:16px;height:3px;border-radius:3px;background:var(--gold);box-shadow:6px 0 0 rgb(36 82 232 / .18); }
+.trust-strip { position:relative;overflow:hidden;background:linear-gradient(100deg,#f2f5ff 0%,#fff 48%,#fffaf0 100%); }
+.trust-strip::before { content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(var(--blue) 0 68%,var(--gold) 68%); }
+.trust-inner { position:relative; }
+.trust-inner>span { color:#66738a; }
+.partner-section { position:relative; }
+.partner-card { border-top:3px solid var(--gold); }
+.problem-section { position:relative;overflow:hidden;background:linear-gradient(112deg,#f1f4fa,#f7f8fa 60%,#f5f7fb); }
+.problem-section::after { content:"";position:absolute;right:-70px;bottom:-110px;width:310px;height:310px;border:1px solid rgb(36 82 232 / .07);border-radius:50%;box-shadow:0 0 0 24px rgb(36 82 232 / .018),0 0 0 48px rgb(36 82 232 / .015);pointer-events:none; }
+.problem-grid { position:relative;z-index:1; }
+.problem-list article { transition:padding .18s ease,border-color .18s ease; }
+.problem-list article:hover { padding-inline:10px;border-color:#b9c8f5; }
+.feature-card::after { content:"";position:absolute;top:21px;right:20px;width:38px;height:38px;border:1px solid rgb(36 82 232 / .10);border-radius:50%;box-shadow:inset 0 0 0 7px rgb(36 82 232 / .025);pointer-events:none; }
+.feature-card:nth-child(2)::after { border-radius:11px;transform:rotate(12deg); }
+.feature-card:nth-child(3)::after { border-radius:50% 50% 50% 8px;transform:rotate(-28deg); }
+.feature-card:nth-child(4)::after { border-radius:50% 8px 50% 50%;transform:rotate(28deg); }
+.workflow-grid { position:relative; }
+.workflow-grid::before { content:"";position:absolute;top:27px;left:8%;right:8%;height:1px;background:linear-gradient(90deg,var(--gold),#d6ddeb 18%,#d6ddeb 82%,var(--blue)); }
+.workflow-grid article { z-index:1;border:0; }
+.workflow-grid article>span { display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid #dbe3f2;border-radius:50%;background:var(--page);color:var(--blue); }
+.home-about { position:relative;overflow:hidden;border:0;background:linear-gradient(118deg,#14213a,#192d53 57%,#183b83);color:#f7f9ff; }
+.home-about::after { content:"";position:absolute;top:-190px;right:5%;width:420px;height:420px;border:1px solid rgb(255 255 255 / .10);border-radius:50%;box-shadow:0 0 0 30px rgb(255 255 255 / .025),0 0 0 60px rgb(255 255 255 / .02);pointer-events:none; }
+.home-about-grid { position:relative;z-index:1; }
+.home-about .section-kicker { color:#c2cce0; }
+.home-about h2 { max-width:680px;color:#fff; }
+.home-about-grid>div>p { color:#c0cadb; }
+.home-about .text-link { color:#d5e0ff; }
+.home-about .partner-tile { position:relative;z-index:1;border-color:rgb(255 255 255 / .17);background:rgb(255 255 255 / .07);backdrop-filter:blur(10px); }
+.home-about .partner-tile>span { border-color:rgb(255 255 255 / .18);background:#f1b928;color:#172333; }
+.home-about .partner-tile b { color:#fff; }
+.home-about .partner-tile small { color:#bdc9dd; }
+:root[data-theme="dark"] .home-about { background:linear-gradient(118deg,#101a2b,#172746 57%,#193568); }
+:root[data-theme="dark"] .problem-section { background:linear-gradient(112deg,#182232,#1b2637 60%,#182232); }
+:root[data-theme="dark"] .feature-card::after { border-color:rgb(139 163 255 / .16); }
+@media(max-width:760px) { .hero::before { top:18%;right:-30%;width:75vw; }.workflow-grid::before { top:25px;left:12%;right:12%; }.home-about::after { right:-190px; }.problem-section::after { right:-180px; } }
+@media(max-width:460px) { .workflow-grid { gap:10px; }.workflow-grid::before { display:none; }.workflow-grid article { padding-inline:0; }.feature-card::after { width:32px;height:32px; } }
 .workflow-grid article > i { display:none; }
 .workflow-grid article h3 { margin-top:20px; }
 .case-art { align-content:center;justify-items:start;gap:10px;padding:clamp(28px,5vw,58px);background:#f0f3f8;border:1px solid #e0e5ed; }
