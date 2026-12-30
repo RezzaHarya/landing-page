@@ -8,14 +8,6 @@ import { getMessages } from './i18n.js';
 
 const printCraftUrl = (import.meta.env.VITE_PRINTCRAFT_URL || 'https://dutamedia-printcraft.vercel.app').replace(/\/$/, '');
 const messages = getMessages('id');
-const revealGroup = {
-  hidden: { opacity: 0, y: 14 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.42, ease: 'easeOut', staggerChildren: 0.1, delayChildren: 0.04 } },
-};
-const revealItem = {
-  hidden: { opacity: 0, y: 9 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.34, ease: 'easeOut' } },
-};
 
 const faqs = [
   ['Apa itu ThreadKarsa?', 'ThreadKarsa adalah startup yang merancang dan membangun produk digital untuk menyelesaikan kebutuhan nyata.'],
@@ -24,24 +16,24 @@ const faqs = [
 ];
 
 function ContactSection({ onSubmit, formMessage, product = false }) {
-  return <m.section className="contact-section section-shell" id="kontak" variants={revealGroup} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.18 }}>
-    <m.div className="contact-intro" variants={revealItem}>
+  return <m.section className="contact-section section-shell" id="kontak" initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: 0.42, ease: 'easeOut' }}>
+    <div className="contact-intro">
       <h2>{product ? 'Tertarik mencoba PrintCraft?' : 'Hubungi ThreadKarsa'}</h2>
       <p>{product ? 'Kirim permintaan demo. Tim kami akan menghubungi Anda untuk membahas kebutuhan usaha.' : 'Kirim pertanyaan atau ceritakan kebutuhan usaha Anda.'}</p>
       <a href="mailto:threadkarsa@gmail.com">threadkarsa@gmail.com</a>
-    </m.div>
-    <m.div className="contact-form-wrap" variants={revealItem}>
-      <m.form className="contact-form" variants={revealGroup} onSubmit={onSubmit} onInput={event => { event.target.setCustomValidity?.(''); }}>
+    </div>
+    <div className="contact-form-wrap">
+      <form className="contact-form" onSubmit={onSubmit} onInput={event => { event.target.setCustomValidity?.(''); }}>
         {product && <input type="hidden" name="produk" value="PrintCraft" />}
-        <m.label variants={revealItem}>Nama<input name="nama" type="text" autoComplete="name" placeholder="Nama Anda" minLength="2" required/></m.label>
-        <m.label variants={revealItem}>Organisasi atau usaha <span className="optional">opsional</span><input name="organisasi" type="text" autoComplete="organization" placeholder="Nama organisasi"/></m.label>
-        <m.label variants={revealItem}>Nomor WhatsApp<input name="whatsapp" type="tel" autoComplete="tel" inputMode="tel" placeholder="08xxxxxxxxxx" required/></m.label>
-        <m.label variants={revealItem}>Pesan<textarea name="kebutuhan" rows="3" placeholder={product ? 'Ceritakan kebutuhan demo PrintCraft' : 'Tulis pesan Anda'} required/></m.label>
-        <m.button variants={revealItem} className="button button-blue" type="submit">Lanjut ke WhatsApp</m.button>
-        <m.p variants={revealItem} className="form-privacy">Isian diteruskan ke WhatsApp. <a href="#/privasi" target="_blank" rel="noopener">Kebijakan Privasi</a></m.p>
+        <label>Nama<input name="nama" type="text" autoComplete="name" placeholder="Nama Anda" minLength="2" required/></label>
+        <label>Organisasi atau usaha <span className="optional">opsional</span><input name="organisasi" type="text" autoComplete="organization" placeholder="Nama organisasi"/></label>
+        <label>Nomor WhatsApp<input name="whatsapp" type="tel" autoComplete="tel" inputMode="tel" placeholder="08xxxxxxxxxx" required/></label>
+        <label>Pesan<textarea name="kebutuhan" rows="3" placeholder={product ? 'Ceritakan kebutuhan demo PrintCraft' : 'Tulis pesan Anda'} required/></label>
+        <button className="button button-blue" type="submit">Lanjut ke WhatsApp</button>
+        <p className="form-privacy">Isian diteruskan ke WhatsApp. <a href="#/privasi" target="_blank" rel="noopener">Kebijakan Privasi</a></p>
         <p className="form-message" aria-live="polite">{formMessage}</p>
-      </m.form>
-    </m.div>
+      </form>
+    </div>
   </m.section>;
 }
 
@@ -199,21 +191,21 @@ export default function App() {
             </m.div>
           </div>
         </section>
-        <m.section className="company-section" id="tentang" variants={revealGroup} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.18 }}><m.span className="section-kicker" variants={revealItem}>Tentang ThreadKarsa</m.span><m.div className="company-section-grid" variants={revealGroup}><m.h2 variants={revealItem}>Produk digital yang berangkat dari kebutuhan nyata.</m.h2><m.p variants={revealItem}>ThreadKarsa adalah startup dari Yogyakarta yang membangun perangkat lunak untuk membantu pekerjaan sehari-hari terasa lebih jelas dan teratur.</m.p></m.div></m.section>
-        <m.section className="category-panel section-shell" id="arah" aria-labelledby="category-title" variants={revealGroup} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.16 }}><m.h2 id="category-title" variants={revealItem}>Yang membentuk cara kami bekerja</m.h2><m.div className="category-grid" variants={revealGroup}>
-          <m.article className="category-card category-card-one" variants={revealItem}><h3>Dengar kebutuhan</h3><div className="category-art" aria-hidden="true"><svg viewBox="0 0 72 72"><path d="M13 18h36a9 9 0 0 1 9 9v13a9 9 0 0 1-9 9H31L18 60v-11a9 9 0 0 1-5-8V27a9 9 0 0 1 9-9Z"/><circle cx="27" cy="34" r="2"/><circle cx="36" cy="34" r="2"/><circle cx="45" cy="34" r="2"/></svg></div><small>Mulai dari keseharian</small></m.article>
-          <m.article className="category-card category-card-two" variants={revealItem}><h3>Pahami masalah</h3><div className="category-art category-art-focus" aria-hidden="true"><svg viewBox="0 0 72 72"><circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="11"/><circle cx="32" cy="32" r="3"/><path d="m47 47 13 13"/></svg></div><small>Cari inti persoalan</small></m.article>
-          <m.article className="category-card category-card-three" variants={revealItem}><h3>Rancang solusi</h3><div className="category-art category-art-build" aria-hidden="true"><svg viewBox="0 0 72 72"><rect x="13" y="14" width="20" height="20" rx="5"/><rect x="39" y="14" width="20" height="20" rx="5"/><rect x="13" y="40" width="20" height="20" rx="5"/><path d="M40 50h18m-7-7 7 7-7 7"/></svg></div><small>Buat alur yang jelas</small></m.article>
-          <m.article className="category-card category-card-four" variants={revealItem}><h3>Kembangkan produk</h3><div className="category-art category-art-grow" aria-hidden="true"><svg viewBox="0 0 72 72"><path d="M14 53 30 37l10 9 18-22"/><path d="M43 24h15v15"/><circle cx="14" cy="53" r="3"/><circle cx="30" cy="37" r="3"/><circle cx="40" cy="46" r="3"/></svg></div><small>Perbaiki dari penggunaan</small></m.article>
-        </m.div></m.section>
-        <m.section className="company-section company-approach" id="cara-kerja" variants={revealGroup} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.14 }}>
-          <m.div className="section-heading" variants={revealItem}><span className="section-kicker">Cara kami membangun</span><h2>Kenali pendekatan ThreadKarsa</h2><a className="text-link" href="#kontak">Diskusi dengan tim</a></m.div>
-          <m.ol className="approach-list" variants={revealGroup}>
-            <m.li variants={revealItem}><span>1</span><div><h3>Berangkat dari lapangan</h3><p>Kami belajar dari orang yang menjalani pekerjaannya langsung sebelum menentukan apa yang perlu dibuat.</p></div></m.li>
-            <m.li variants={revealItem}><span>2</span><div><h3>Buat yang mudah dipakai</h3><p>Setiap alur dirancang agar tujuan, langkah, dan informasi penting mudah dipahami.</p></div></m.li>
-            <m.li variants={revealItem}><span>3</span><div><h3>Terus belajar dari penggunaan</h3><p>Produk dirawat dan diperbaiki seiring kebutuhan berkembang dan pengalaman bertambah.</p></div></m.li>
-          </m.ol>
-        </m.section>
+        <section className="company-section" id="tentang"><span className="section-kicker">Tentang ThreadKarsa</span><div className="company-section-grid"><h2>Produk digital yang berangkat dari kebutuhan nyata.</h2><p>ThreadKarsa adalah startup dari Yogyakarta yang membangun perangkat lunak untuk membantu pekerjaan sehari-hari terasa lebih jelas dan teratur.</p></div></section>
+        <m.section className="category-panel section-shell" id="arah" aria-labelledby="category-title" initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.16 }} transition={{ duration: 0.42, ease: 'easeOut' }}><h2 id="category-title">Yang membentuk cara kami bekerja</h2><div className="category-grid">
+          <article className="category-card category-card-one"><h3>Dengar kebutuhan</h3><div className="category-art" aria-hidden="true"><svg viewBox="0 0 72 72"><path d="M13 18h36a9 9 0 0 1 9 9v13a9 9 0 0 1-9 9H31L18 60v-11a9 9 0 0 1-5-8V27a9 9 0 0 1 9-9Z"/><circle cx="27" cy="34" r="2"/><circle cx="36" cy="34" r="2"/><circle cx="45" cy="34" r="2"/></svg></div><small>Mulai dari keseharian</small></article>
+          <article className="category-card category-card-two"><h3>Pahami masalah</h3><div className="category-art category-art-focus" aria-hidden="true"><svg viewBox="0 0 72 72"><circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="11"/><circle cx="32" cy="32" r="3"/><path d="m47 47 13 13"/></svg></div><small>Cari inti persoalan</small></article>
+          <article className="category-card category-card-three"><h3>Rancang solusi</h3><div className="category-art category-art-build" aria-hidden="true"><svg viewBox="0 0 72 72"><rect x="13" y="14" width="20" height="20" rx="5"/><rect x="39" y="14" width="20" height="20" rx="5"/><rect x="13" y="40" width="20" height="20" rx="5"/><path d="M40 50h18m-7-7 7 7-7 7"/></svg></div><small>Buat alur yang jelas</small></article>
+          <article className="category-card category-card-four"><h3>Kembangkan produk</h3><div className="category-art category-art-grow" aria-hidden="true"><svg viewBox="0 0 72 72"><path d="M14 53 30 37l10 9 18-22"/><path d="M43 24h15v15"/><circle cx="14" cy="53" r="3"/><circle cx="30" cy="37" r="3"/><circle cx="40" cy="46" r="3"/></svg></div><small>Perbaiki dari penggunaan</small></article>
+        </div></m.section>
+        <section className="company-section company-approach" id="cara-kerja">
+          <div className="section-heading"><span className="section-kicker">Cara kami membangun</span><h2>Kenali pendekatan ThreadKarsa</h2><a className="text-link" href="#kontak">Diskusi dengan tim</a></div>
+          <ol className="approach-list">
+            <li><span>1</span><div><h3>Berangkat dari lapangan</h3><p>Kami belajar dari orang yang menjalani pekerjaannya langsung sebelum menentukan apa yang perlu dibuat.</p></div></li>
+            <li><span>2</span><div><h3>Buat yang mudah dipakai</h3><p>Setiap alur dirancang agar tujuan, langkah, dan informasi penting mudah dipahami.</p></div></li>
+            <li><span>3</span><div><h3>Terus belajar dari penggunaan</h3><p>Produk dirawat dan diperbaiki seiring kebutuhan berkembang dan pengalaman bertambah.</p></div></li>
+          </ol>
+        </section>
       </>}
       {isProduct && <>
         <m.header className="section-shell product-intro" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, ease: 'easeOut' }}>
@@ -225,19 +217,19 @@ export default function App() {
           </div>
         </m.header>
         <PrintCraftDemo locale="id" t={messages}/>
-        <m.section className="section-shell product-details" aria-labelledby="details-title" variants={revealGroup} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.16 }}>
-          <m.h2 id="details-title" variants={revealItem}>Alur kerja di PrintCraft</m.h2>
-          <m.dl variants={revealGroup}>
-            <m.div variants={revealItem}><dt>Pesanan dan pembayaran</dt><dd>Catat spesifikasi pesanan, pengadaan kaos, uang muka, dan sisa pembayaran.</dd></m.div>
-            <m.div variants={revealItem}><dt>Dokumen pelanggan dan produksi</dt><dd>Siapkan invoice pelanggan dan instruksi kerja produksi tanpa nominal harga.</dd></m.div>
-            <m.div variants={revealItem}><dt>Cabang dan rekap</dt><dd>Atur akses pemilik dan admin sesuai cabang, lalu pantau rekap usaha.</dd></m.div>
-          </m.dl>
-        </m.section>
+        <section className="section-shell product-details" aria-labelledby="details-title">
+          <h2 id="details-title">Alur kerja di PrintCraft</h2>
+          <dl>
+            <div><dt>Pesanan dan pembayaran</dt><dd>Catat spesifikasi pesanan, pengadaan kaos, uang muka, dan sisa pembayaran.</dd></div>
+            <div><dt>Dokumen pelanggan dan produksi</dt><dd>Siapkan invoice pelanggan dan instruksi kerja produksi tanpa nominal harga.</dd></div>
+            <div><dt>Cabang dan rekap</dt><dd>Atur akses pemilik dan admin sesuai cabang, lalu pantau rekap usaha.</dd></div>
+          </dl>
+        </section>
       </>}
       {policyTitle && <SitePolicy route={hash} t={messages}/>}
       {(isHome || isProduct) && <>
         {isHome && <>
-          <m.section className="faq-section section-shell" id="faq" variants={revealGroup} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.14 }}><m.div className="faq-intro" variants={revealItem}><h2>Pertanyaan umum</h2></m.div><m.div className="faq-list" variants={revealGroup}>{faqs.map(([question, answer]) => <m.details className="faq-item" key={question} variants={revealItem}><summary>{question}<span aria-hidden="true"/></summary><p>{answer}</p></m.details>)}</m.div></m.section>
+          <section className="faq-section section-shell" id="faq"><div className="faq-intro"><h2>Pertanyaan umum</h2></div><div className="faq-list">{faqs.map(([question, answer]) => <details className="faq-item" key={question}><summary>{question}<span aria-hidden="true"/></summary><p>{answer}</p></details>)}</div></section>
         </>}
         <ContactSection onSubmit={onSubmit} formMessage={formMessage} product={isProduct}/>
       </>}
