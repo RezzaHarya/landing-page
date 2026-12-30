@@ -3,9 +3,9 @@ import brandMark from '../assets/threadkarsa-mark.png';
 
 import PrintCraftDemo from './PrintCraftDemo.jsx';
 import SitePolicy, { policyTitles } from './SitePolicy.jsx';
-import { getMessages, languageOptions } from './i18n.js';
 
 const printCraftUrl = (import.meta.env.VITE_PRINTCRAFT_URL || 'https://dutamedia-printcraft.vercel.app').replace(/\/$/, '');
+const languageOptions = [['id', 'Bahasa Indonesia'], ['en', 'English'], ['nl', 'Nederlands'], ['ja', '日本語'], ['ko', '한국어'], ['ar', 'العربية'], ['zh_CN', '中文（简体）'], ['es', 'Español'], ['fr', 'Français'], ['de', 'Deutsch'], ['pt', 'Português']];
 const themeNames = {
   id: ['Tema', 'Sistem', 'Terang', 'Gelap'], en: ['Theme', 'System', 'Light', 'Dark'], nl: ['Thema', 'Systeem', 'Licht', 'Donker'],
   ja: ['テーマ', 'システム', 'ライト', 'ダーク'], ko: ['테마', '시스템', '라이트', '다크'], ar: ['المظهر', 'النظام', 'فاتح', 'داكن'],
@@ -14,41 +14,30 @@ const themeNames = {
 };
 
 const faqs = [
-  ['Apa itu PrintCraft?', 'PrintCraft membantu usaha sablon dan konveksi mengelola pesanan, pengadaan, pembayaran, dokumen, dan produksi dalam satu workspace.'],
-  ['Apakah saya bisa melihat aplikasinya sebelum berlangganan?', 'Bisa. Pilih “Coba demo aplikasi” untuk masuk ke aplikasi demo PrintCraft.'],
-  ['Siapa mitra PrintCraft?', 'Duta Media Sablon & Konveksi adalah mitra pengembangan PrintCraft. Anda dapat melihat profil dan layanan mereka melalui halaman mitra.'],
-  ['Bagaimana cara menghubungi ThreadKarsa?', 'Kirim pesan melalui formulir kontak atau email threadkarsa@gmail.com.'],
+  ['Apa itu ThreadKarsa?', 'ThreadKarsa adalah startup yang merancang dan membangun produk digital untuk menyelesaikan kebutuhan nyata.'],
+  ['Apa yang sedang dibangun ThreadKarsa?', 'Kami sedang mengembangkan produk digital. Informasi tiap produk tersedia terpisah melalui menu Produk.'],
+  ['Bagaimana cara berdiskusi dengan tim?', 'Hubungi kami lewat email atau formulir di halaman ini.'],
 ];
-function DashboardPreview({ t }) {
-  return <div className="dashboard-scene" aria-label="Pratinjau dashboard PrintCraft" role="img">
-    <div className="preview-glow" />
-    <div className="dashboard-window">
-      <div className="dash-top"><span className="dash-brand"><i /> PrintCraft</span><span className="dash-user">DM</span></div>
-      <div className="dash-body"><aside className="dash-sidebar"><i/><i/><i/><i/><i/></aside><div className="dash-content">
-        <div className="dash-heading"><div><small>{t.dashOverview}</small><b>{t.dashTitle}</b></div><span>{t.dashToday}⌄</span></div>
-        <div className="dash-stats"><div><small>{t.dashActive}</small><b>24</b><em>{t.dashMonth}</em></div><div><small>{t.dashProduction}</small><b>08</b><em className="gold">{t.dashWatch}</em></div><div><small>{t.dashPayment}</small><b>Rp 18,4 jt</b><em>{t.dashMonthUp}</em></div></div>
-        <div className="dash-lower"><div className="dash-chart"><div className="dash-card-title">{t.dashActivity} <small>{t.dashWeek}</small></div><div className="chart-bars">{[32,54,43,71,49,82,64,94,58,75,48,68].map((height, i) => <i key={i} style={{'--bar': `${height}%`}} />)}</div></div><div className="dash-orders"><div className="dash-card-title">{t.dashRecent}</div><p><i/> {t.dashItemA} <b>{t.statusProduction}</b></p><p><i/> {t.dashItemB} <b className="gold">{t.statusDeposit}</b></p><p><i/> {t.dashItemC} <b>{t.statusDone}</b></p></div></div>
-      </div></div>
+
+function ContactSection({ onSubmit, formMessage, product = false }) {
+  return <section className="contact-section section-shell" id="kontak">
+    <div className="contact-intro">
+      <h2>{product ? 'Tertarik mencoba PrintCraft?' : 'Hubungi ThreadKarsa'}</h2>
+      <p>{product ? 'Kirim permintaan demo. Tim kami akan menghubungi Anda untuk membahas kebutuhan usaha.' : 'Kirim pertanyaan atau ceritakan kebutuhan usaha Anda.'}</p>
+      <a href="mailto:threadkarsa@gmail.com">threadkarsa@gmail.com</a>
     </div>
-    <div className="float-note note-orders"><div><b>{t.dashOrder}</b><small>{t.dashOrderHelp}</small></div></div>
-    <div className="float-note note-production"><div><b>{t.dashTracked}</b><small>{t.dashTrackedHelp}</small></div></div>
-  </div>;
-}
-
-const partners = [{ name: 'Duta Media', href: `${printCraftUrl}/#beranda`, initials: 'DM' }];
-
-function PartnerCarousel() {
-  const [active, setActive] = useState(0);
-  useEffect(() => {
-    if (partners.length < 2) return undefined;
-    const timer = window.setInterval(() => setActive(index => (index + 1) % partners.length), 3000);
-    return () => window.clearInterval(timer);
-  }, []);
-  const partner = partners[active];
-  return <section className="partner-carousel section-shell" aria-label="Mitra ThreadKarsa" aria-live={partners.length > 1 ? 'polite' : 'off'}>
-    <div className="carousel-label"><span className="section-kicker">MITRA PENGEMBANGAN</span>{partners.length > 1 && <small>{`${String(active + 1).padStart(2, '0')} / ${String(partners.length).padStart(2, '0')}`}</small>}</div>
-    <a className="carousel-partner" href={partner.href} key={partner.name}><span className="carousel-mark">{partner.initials}</span><b>{partner.name}</b></a>
-    {partners.length > 1 && <div className="carousel-dots" aria-label="Pilih mitra">{partners.map((item, index) => <button key={item.name} type="button" aria-label={`Tampilkan ${item.name}`} aria-current={index === active ? 'true' : undefined} onClick={() => setActive(index)} />)}</div>}
+    <div className="contact-form-wrap">
+      <form className="contact-form" onSubmit={onSubmit} onInput={event => { event.target.setCustomValidity?.(''); }}>
+        {product && <input type="hidden" name="produk" value="PrintCraft" />}
+        <label>Nama<input name="nama" type="text" autoComplete="name" placeholder="Nama Anda" minLength="2" required/></label>
+        <label>Organisasi atau usaha <span className="optional">opsional</span><input name="organisasi" type="text" autoComplete="organization" placeholder="Nama organisasi"/></label>
+        <label>Nomor WhatsApp<input name="whatsapp" type="tel" autoComplete="tel" inputMode="tel" placeholder="08xxxxxxxxxx" required/></label>
+        <label>Pesan<textarea name="kebutuhan" rows="3" placeholder={product ? 'Ceritakan kebutuhan demo PrintCraft' : 'Tulis pesan Anda'} required/></label>
+        <button className="button button-blue" type="submit">Lanjut ke WhatsApp</button>
+        <p className="form-privacy">Isian diteruskan ke WhatsApp. <a href="#/privasi" target="_blank" rel="noopener">Kebijakan Privasi</a></p>
+        <p className="form-message" aria-live="polite">{formMessage}</p>
+      </form>
+    </div>
   </section>;
 }
 
@@ -79,7 +68,6 @@ export default function App() {
   }
 
   const localizedThemeNames = themeNames[locale] || themeNames.en;
-  const t = getMessages(locale);
   const renderPreferences = suffix => <div className="site-preferences">
     <label className="sr-only" htmlFor={`site-language-${suffix}`}>{locale === 'id' ? 'Bahasa' : 'Language'}</label>
     <span className="preference-field">
@@ -102,7 +90,7 @@ export default function App() {
   </div>;
 
   useEffect(() => {
-    document.documentElement.lang = locale.replace('_', '-');
+    document.documentElement.lang = locale;
     document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
     window.localStorage.setItem('threadkarsa-locale', locale);
   }, [locale]);
@@ -137,12 +125,12 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title = policyTitle ? `${hash === '#/privasi' ? t.policyPrivacy : t.policyTerms} | ThreadKarsa` : isProduct ? 'PrintCraft | ThreadKarsa' : `ThreadKarsa | ${t.siteTitle}`;
+    document.title = policyTitle ? policyTitle + ' | ThreadKarsa' : isProduct ? 'PrintCraft | ThreadKarsa' : 'ThreadKarsa | Startup Produk Digital';
     const section = hash === '#/printcraft/fitur' ? 'fitur' : hash.slice(1);
     const target = document.getElementById(section);
     if (target) target.scrollIntoView();
     else window.scrollTo(0, 0);
-  }, [hash, isProduct, policyTitle, locale]);
+  }, [hash, isProduct, policyTitle]);
 
   useEffect(() => {
     if (!menuOpen && !productsOpen) return;
@@ -173,21 +161,24 @@ export default function App() {
     const data = new FormData(form);
     const phone = String(data.get('whatsapp')).replace(/[\s()+-]/g, '');
     if (!/^(08\d{8,11}|628\d{8,11})$/.test(phone)) {
-      form.elements.whatsapp.setCustomValidity(t.invalidPhone || 'Use an Indonesian number starting with 08 or +628.');
+      form.elements.whatsapp.setCustomValidity('Gunakan nomor Indonesia yang diawali 08 atau +628.');
       form.reportValidity();
       return;
     }
     form.elements.whatsapp.setCustomValidity('');
-    const message = `${t.whatsappGreeting} ${t.name}: ${data.get('nama')}. ${t.whatsappOrg}: ${data.get('organisasi') || '-'}. ${t.whatsappMessage}: ${data.get('kebutuhan')}. ${t.whatsappPhone}: ${data.get('whatsapp')}.`;
+    const product = data.get('produk');
+    const message = `Halo ThreadKarsa, saya ingin ${product ? `meminta demo ${product}` : 'menghubungi tim'}. Nama: ${data.get('nama')}. Organisasi: ${data.get('organisasi') || '-'}. Pesan: ${data.get('kebutuhan')}. WhatsApp: ${data.get('whatsapp')}.`;
     window.open(`https://wa.me/6289562115641?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
-    setFormMessage(t.sentStatus || 'WhatsApp is open. Send the message to contact ThreadKarsa.');
+    setFormMessage('WhatsApp terbuka. Kirim pesan untuk menghubungi ThreadKarsa.');
   };
 
-  return <>
+  return <div className="page-frame">
+    <div className="frame-meta frame-meta-top"><span>#threadkarsa</span><span>Startup produk digital · Yogyakarta</span></div>
+    <div className="page-paper">
     <a className="skip-link" href="#konten" onClick={event => {
       event.preventDefault();
       document.getElementById('konten')?.focus();
-    }}>{t.skip}</a>
+    }}>Lewati navigasi</a>
     <header className="site-header">
       <div className="nav-wrap">
         <a className="wordmark" href="#/home" aria-label="ThreadKarsa" onClick={closeNavigation}>
@@ -201,25 +192,26 @@ export default function App() {
         <button ref={menuButtonRef} className={menuOpen ? 'menu-toggle is-open' : 'menu-toggle'} type="button"
           aria-expanded={menuOpen} aria-controls="main-nav" aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
           onClick={() => { setMenuOpen(!menuOpen); setProductsOpen(false); }}><span/><span/></button>
-        <nav id="main-nav" className={menuOpen ? 'main-nav nav-open' : 'main-nav'} aria-label={t.nav[0]}>
-          <a className="nav-link" href="#/home" aria-current={isHome && ['', '#/home'].includes(hash) ? 'page' : undefined} onClick={closeNavigation}>{t.nav[0]}</a>
+        <nav id="main-nav" className={menuOpen ? 'main-nav nav-open' : 'main-nav'} aria-label="Navigasi utama">
+          <a className="nav-link" href="#/home" aria-current={isHome && ['', '#/home'].includes(hash) ? 'page' : undefined} onClick={closeNavigation}>Beranda</a>
           <div className={productsOpen ? 'product-menu-group is-open' : 'product-menu-group'} ref={productMenuRef}>
             <button ref={productButtonRef} className="nav-menu-trigger" type="button" data-current={isProduct}
               aria-expanded={productsOpen} aria-controls="product-dropdown" onClick={() => setProductsOpen(!productsOpen)}>
-              {t.nav[1]} <span className="nav-chevron" aria-hidden="true"/>
+              Produk <span className="nav-chevron" aria-hidden="true"/>
             </button>
             <div className="product-dropdown" id="product-dropdown">
               <a className="product-option" href="#/printcraft" aria-current={isProduct ? 'page' : undefined} onClick={closeNavigation}>
                 <span className="product-option-copy">
                   <b>PrintCraft</b>
-                  <small>{t.productBody}</small>
+                  <small>Sistem operasional untuk usaha sablon dan konveksi</small>
                 </span>
+                <span className="product-option-arrow" aria-hidden="true">&rarr;</span>
               </a>
             </div>
           </div>
-          {isHome && <><a className="nav-link" href="#fitur" onClick={closeNavigation}>{t.nav[2]}</a><a className="nav-link" href="#alur" onClick={closeNavigation}>{t.nav[3]}</a><a className="nav-link" href="#mitra" onClick={closeNavigation}>{t.nav[4]}</a><a className="nav-link" href="#faq" onClick={closeNavigation}>{t.nav[5]}</a><a className="nav-login" href={`${printCraftUrl}/login`} onClick={closeNavigation}>{t.nav[7]}</a></>}
-          {!isHome && <a className="nav-link" href="#tentang" onClick={closeNavigation}>{t.nav[6]}</a>}
-          <a className="mobile-cta" href="#kontak" onClick={closeNavigation}>{t.nav[8]}</a>
+          {isHome && <><a className="nav-link" href="#tentang" onClick={closeNavigation}>Tentang</a><a className="nav-link" href="#cara-kerja" onClick={closeNavigation}>Cara kami</a><a className="nav-link" href="#arah" onClick={closeNavigation}>Arah kami</a><a className="nav-link" href="#faq" onClick={closeNavigation}>FAQ</a></>}
+          {!isHome && <a className="nav-link" href="#tentang" onClick={closeNavigation}>Tentang</a>}
+          <a className="mobile-cta" href="#kontak" onClick={closeNavigation}>Kontak</a>
           {renderPreferences('mobile')}
         </nav>
         <div className="nav-actions">{renderPreferences('desktop')}<a className="button button-blue button-small" href="#kontak">Kontak</a></div>
@@ -228,69 +220,74 @@ export default function App() {
 
     <main id="konten" tabIndex={-1}>
       {isHome && <>
-        <section className="hero section-shell" id="beranda" aria-labelledby="home-title">
-          <div className="hero-copy"><span className="eyebrow"><i aria-hidden="true"/> {t.heroKicker}</span><h1 id="home-title">{t.heroTitle.split('||')[0]} <span>{t.heroTitle.split('||')[1]}</span></h1><p>{t.heroBody}</p><div className="hero-actions"><a className="button button-blue" href="#printcraft">{t.explore}</a><a className="button button-outline" href="#mitra">{t.meetPartner}</a></div><div className="hero-proof"><span>{t.developed} <b>Duta Media</b></span></div></div>
-          <DashboardPreview t={t}/>
+        <section className="hero section-shell company-hero" id="beranda" aria-labelledby="home-title">
+          <div className="hero-copy"><h1 id="home-title">Kami membangun <span>produk digital</span> untuk kebutuhan nyata.</h1><p>ThreadKarsa adalah tim startup yang merancang perangkat lunak dengan memahami pekerjaan sehari-hari orang dan bisnis yang menggunakannya.</p><div className="hero-actions"><a className="button button-blue hero-primary" href="#tentang">Kenali ThreadKarsa <span className="button-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg></span></a><a className="button button-outline" href="#kontak">Hubungi tim kami</a></div></div>
+          <div className="company-hero-art" aria-hidden="true">
+            <span className="hero-orbit hero-orbit-main"/><span className="hero-orbit hero-orbit-small"/>
+            <div className="hero-product-board">
+              <div className="hero-board-top"><span className="hero-board-mark">TK</span><span>THREADKARSA <i>PRODUCT STUDIO</i></span><b/></div>
+              <div className="hero-board-heading"><span>Ruang ide</span><b>01</b></div>
+              <p>Mengubah kebutuhan menjadi produk yang berguna.</p>
+              <div className="hero-board-flow"><span>Riset</span><i/><span>Rancang</span><i/><span>Bangun</span></div>
+              <div className="hero-board-bottom"><span><i/> Proyek berjalan</span><b>Yogyakarta</b></div>
+            </div>
+            <b className="hero-art-caption">Yogyakarta · Indonesia</b>
+          </div>
         </section>
-        <section className="trust-strip" aria-label={t.trust[0]}><div className="section-shell trust-inner">{t.trust.map((item,index)=> index===0 ? <span key={item}>{item}</span> : <React.Fragment key={item}><b>{item}</b>{index < t.trust.length-1 && <i/>}</React.Fragment>)}</div></section>
-        <section className="partner-section section-shell" id="mitra" aria-labelledby="partner-title"><div className="partner-copy"><span className="section-kicker">{t.partnerKicker}</span><h2 id="partner-title">{t.partnerTitle}</h2><p>{t.partnerBody}</p><a className="text-link" href={`${printCraftUrl}/#beranda`}>{t.partnerLink}</a></div><div className="partner-card"><div className="partner-card-mark">DM</div><div><small>{t.partnerRole}</small><h3>Duta Media</h3><p>{t.partnerDesc}</p></div></div></section>
-        <section className="problem-section" id="tentang"><div className="section-shell problem-grid"><div><span className="section-kicker">{t.problemKicker}</span><h2>{t.problemTitle}</h2><p>{t.problemBody}</p></div><div className="problem-list">{t.problems.map(([title,copy],index)=><article key={title}><span>{String(index+1).padStart(2,'0')}</span><div><b>{title}</b><small>{copy}</small></div></article>)}</div></div></section>
-        <section className="features-section section-shell" id="fitur" aria-labelledby="features-title"><div className="section-heading"><div><span className="section-kicker">{t.featureKicker}</span><h2 id="features-title">{t.featureTitle}</h2></div><a className="text-link" href="#printcraft">{t.featureLink}</a></div><div className="feature-grid">{t.features.map(([title, copy],index) => <article className={`feature-card ${index===0?'feature-large':''}`} key={title}><div className="feature-top"><span>{String(index+1).padStart(2,'0')}</span></div><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
-        <section className="preview-section" id="demo"><div className="section-shell preview-grid"><div><span className="section-kicker">{t.previewKicker}</span><h2>{t.previewTitle}</h2><p>{t.previewBody}</p><div className="hero-actions"><a className="button button-blue" href={`${printCraftUrl}/login`}>{t.demo}</a><a className="button button-outline" href={`${printCraftUrl}/login`}>{t.enter}</a></div><small className="preview-caption">{t.demoNote}</small></div><div className="preview-mini"><DashboardPreview t={t}/></div></div></section>
-        <section className="workflow-section section-shell" id="alur"><div className="section-heading"><div><span className="section-kicker">{t.workflowKicker}</span><h2>{t.workflowTitle}</h2></div></div><div className="workflow-grid">{t.workflow.map(([title,copy],index)=><article key={title}><span>{String(index+1).padStart(2,'0')}</span><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
-        <section className="case-section section-shell"><div className="case-art"><b>Duta Media</b><span>{t.partnerDesc}<br/>{t.partnerRole}</span></div><div className="case-copy"><span className="section-kicker">{t.storyKicker}</span><h2>{t.storyTitle}</h2><p>{t.storyBody}</p><a className="text-link" href={`${printCraftUrl}/#beranda`}>{t.storyLink}</a></div></section>
-        <section className="home-about" id="printcraft" aria-labelledby="about-title"><div className="section-shell home-about-grid"><div><span className="section-kicker">{t.aboutKicker}</span><h2 id="about-title">{t.aboutTitle}</h2><p>{t.aboutBody}</p><a className="text-link" href="#kontak">{t.aboutLink}</a></div><aside className="partner-tile" aria-label={t.aboutKicker}><span aria-hidden="true">TK</span><div><b>ThreadKarsa × PrintCraft</b><small>{t.aboutTile}</small></div></aside></div></section>
+        <section className="company-section" id="tentang"><span className="section-kicker">Tentang ThreadKarsa</span><div className="company-section-grid"><h2>Produk digital yang berangkat dari kebutuhan nyata.</h2><p>ThreadKarsa adalah startup dari Yogyakarta yang membangun perangkat lunak untuk membantu pekerjaan sehari-hari terasa lebih jelas dan teratur.</p></div></section>
+        <section className="category-panel section-shell" id="arah" aria-labelledby="category-title"><h2 id="category-title">Yang membentuk cara kami bekerja</h2><div className="category-grid">
+          <article className="category-card category-card-one"><span className="paperclip" aria-hidden="true"/><h3>Dengar kebutuhan</h3><div className="category-art" aria-hidden="true"><svg viewBox="0 0 72 72"><path d="M13 18h36a9 9 0 0 1 9 9v13a9 9 0 0 1-9 9H31L18 60v-11a9 9 0 0 1-5-8V27a9 9 0 0 1 9-9Z"/><circle cx="27" cy="34" r="2"/><circle cx="36" cy="34" r="2"/><circle cx="45" cy="34" r="2"/></svg></div><small>Mulai dari keseharian</small></article>
+          <article className="category-card category-card-two"><span className="paperclip" aria-hidden="true"/><h3>Pahami masalah</h3><div className="category-art category-art-focus" aria-hidden="true"><svg viewBox="0 0 72 72"><circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="11"/><circle cx="32" cy="32" r="3"/><path d="m47 47 13 13"/></svg></div><small>Cari inti persoalan</small></article>
+          <article className="category-card category-card-three"><span className="paperclip" aria-hidden="true"/><h3>Rancang solusi</h3><div className="category-art category-art-build" aria-hidden="true"><svg viewBox="0 0 72 72"><rect x="13" y="14" width="20" height="20" rx="5"/><rect x="39" y="14" width="20" height="20" rx="5"/><rect x="13" y="40" width="20" height="20" rx="5"/><path d="M40 50h18m-7-7 7 7-7 7"/></svg></div><small>Buat alur yang jelas</small></article>
+          <article className="category-card category-card-four"><span className="paperclip" aria-hidden="true"/><h3>Kembangkan produk</h3><div className="category-art category-art-grow" aria-hidden="true"><svg viewBox="0 0 72 72"><path d="M14 53 30 37l10 9 18-22"/><path d="M43 24h15v15"/><circle cx="14" cy="53" r="3"/><circle cx="30" cy="37" r="3"/><circle cx="40" cy="46" r="3"/></svg></div><small>Perbaiki dari penggunaan</small></article>
+        </div></section>
+        <section className="company-section company-approach" id="cara-kerja"><div className="section-heading"><div><span className="section-kicker">Cara kami membangun</span><h2>Kenali pendekatan ThreadKarsa</h2></div><a className="text-link" href="#kontak">Diskusi dengan tim</a></div><div className="approach-grid">
+          <article className="approach-card"><div className="approach-art approach-art-one" aria-hidden="true"><span>01</span></div><div className="approach-copy"><span className="approach-tag">Dengarkan</span><h3>Berangkat dari lapangan</h3><p>Kami belajar dari orang yang menjalani pekerjaannya langsung sebelum menentukan apa yang perlu dibuat.</p><dl><div><dt>Titik awal</dt><dd>Kebutuhan nyata</dd></div><div><dt>Perhatian</dt><dd>Konteks sehari-hari</dd></div></dl><footer><b>Tim ThreadKarsa</b><a className="button button-blue" href="#tentang">Tentang kami</a></footer></div></article>
+          <article className="approach-card"><div className="approach-art approach-art-two" aria-hidden="true"><span>02</span></div><div className="approach-copy"><span className="approach-tag">Rancang</span><h3>Buat yang mudah dipakai</h3><p>Setiap alur dirancang agar tujuan, langkah, dan informasi penting mudah dipahami.</p><dl><div><dt>Fokus</dt><dd>Kejelasan alur</dd></div><div><dt>Tujuan</dt><dd>Membantu pekerjaan</dd></div></dl><footer><b>Prinsip produk</b><a className="button button-blue" href="#arah">Lihat prinsip</a></footer></div></article>
+          <article className="approach-card"><div className="approach-art approach-art-three" aria-hidden="true"><span>03</span></div><div className="approach-copy"><span className="approach-tag">Kembangkan</span><h3>Terus belajar dari penggunaan</h3><p>Produk dirawat dan diperbaiki seiring kebutuhan berkembang dan pengalaman bertambah.</p><dl><div><dt>Proses</dt><dd>Evaluasi berkala</dd></div><div><dt>Arah</dt><dd>Manfaat jangka panjang</dd></div></dl><footer><b>Arah ThreadKarsa</b><a className="button button-blue" href="#kontak">Hubungi kami</a></footer></div></article>
+        </div></section>
       </>}
       {isProduct && <>
         <header className="section-shell product-intro">
-          <h1>{t.productTitle}</h1>
-          <p>{t.productBody}</p>
+          <h1>PrintCraft</h1>
+          <p>Sistem web untuk usaha sablon dan konveksi. Kelola pesanan, pengadaan kaos, pembayaran, serta dokumen pelanggan dan produksi.</p>
           <div className="hero-actions product-actions">
-            <a className="button button-blue" href={`${printCraftUrl}/login`}>{t.demo}</a>
-            <a className="button button-outline" href={`${printCraftUrl}/#beranda`}>{t.meetPartner}</a>
+            <a className="button button-blue" href="#kontak" onClick={event => { event.preventDefault(); document.getElementById('kontak')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>Coba demo aplikasi</a>
+            <a className="button button-outline" href={`${printCraftUrl}/#beranda`}>Masuk ke mitra</a>
           </div>
         </header>
-        <PrintCraftDemo locale={locale} t={t}/>
+        <PrintCraftDemo/>
         <section className="section-shell product-details" aria-labelledby="details-title">
-          <h2 id="details-title">{t.productDetails}</h2>
+          <h2 id="details-title">Alur kerja di PrintCraft</h2>
           <dl>
-            {t.productRows.map(([title,copy])=><div key={title}><dt>{title}</dt><dd>{copy}</dd></div>)}
+            <div><dt>Pesanan dan pembayaran</dt><dd>Catat spesifikasi pesanan, pengadaan kaos, uang muka, dan sisa pembayaran.</dd></div>
+            <div><dt>Dokumen pelanggan dan produksi</dt><dd>Siapkan invoice pelanggan dan instruksi kerja produksi tanpa nominal harga.</dd></div>
+            <div><dt>Cabang dan rekap</dt><dd>Atur akses pemilik dan admin sesuai cabang, lalu pantau rekap usaha.</dd></div>
           </dl>
         </section>
       </>}
-      {policyTitle && <SitePolicy route={hash} locale={locale} t={t}/>}
-      {isHome && <>
-      <section className="closing-cta section-shell"><div><span className="section-kicker">{t.ctaKicker}</span><h2>{t.ctaTitle}</h2></div><div className="hero-actions"><a className="button button-blue" href={`${printCraftUrl}/login`}>{t.demo}</a><a className="button button-light" href="#kontak">{t.contactUs}</a></div></section>
-      <section className="faq-section section-shell" id="faq"><div className="faq-intro"><h2>{t.faqTitle}</h2></div><div className="faq-list">{t.faqs.map(([question, answer]) => <details className="faq-item" key={question}><summary>{question}<span aria-hidden="true"/></summary><p>{answer}</p></details>)}</div></section>
-
-      <section className="contact-section section-shell" id="kontak">
-        <div className="contact-intro">
-          <span className="section-kicker">{t.contactKicker}</span>
-          <h2>{t.contactTitle}</h2>
-          <p>{t.contactBody}</p>
-          <div className="contact-detail-list">
-            <a className="contact-detail-card" href="mailto:threadkarsa@gmail.com"><span className="contact-detail-mark" aria-hidden="true">@</span><span><small>{t.emailLabel}</small><b>threadkarsa@gmail.com</b><em>{t.emailHelp}</em></span></a>
-            <a className="contact-detail-card" href="https://wa.me/6289562115641" target="_blank" rel="noreferrer"><span className="contact-detail-mark contact-whatsapp" aria-hidden="true">WA</span><span><small>{t.waLabel}</small><b>{t.waTitle}</b><em>{t.waHelp}</em></span></a>
-          </div>
-        </div>
-        <div className="contact-form-wrap">
-          <div className="contact-form-heading"><span className="section-kicker">{t.formKicker}</span><h3>{t.formTitle}</h3><p>{t.formBody}</p></div>
-          <form className="contact-form" onSubmit={onSubmit} onInput={event => { event.target.setCustomValidity?.(''); setFormMessage(''); }}><label>{t.name}<input name="nama" type="text" autoComplete="name" placeholder={t.namePlaceholder} minLength="2" required/></label><label>{t.org} <span className="optional">{t.optional}</span><input name="organisasi" type="text" autoComplete="organization" placeholder={t.orgPlaceholder}/></label><label>{t.phone}<input name="whatsapp" type="tel" autoComplete="tel" inputMode="tel" placeholder="08xxxxxxxxxx" required/></label><label>{t.message}<textarea name="kebutuhan" rows="3" placeholder={t.messagePlaceholder} required/></label><button className="button button-blue" type="submit">{t.send}</button><p className="form-privacy">{t.privacyNote} <a href="#/privasi" target="_blank" rel="noopener">{t.privacy}</a></p><p className="form-message" aria-live="polite">{formMessage}</p></form>
-        </div>
-      </section>
-      <PartnerCarousel/>
+      {policyTitle && <SitePolicy route={hash}/>}
+      {(isHome || isProduct) && <>
+        {isHome && <>
+          <section className="faq-section section-shell" id="faq"><div className="faq-intro"><h2>Pertanyaan umum</h2></div><div className="faq-list">{faqs.map(([question, answer]) => <details className="faq-item" key={question}><summary>{question}<span aria-hidden="true"/></summary><p>{answer}</p></details>)}</div></section>
+        </>}
+        <ContactSection onSubmit={onSubmit} formMessage={formMessage} product={isProduct}/>
       </>}
     </main>
 
     <footer className="site-footer">
       <div className="section-shell company-footer">
-        <div className="footer-brand-column"><a className="wordmark" href="#/home" aria-label="ThreadKarsa"><span className="brand-lockup" aria-hidden="true"><span className="brand-initial"><img className="brand-symbol" src={brandMark} alt="" width="128" height="128"/></span><span>hreadkarsa</span></span></a><p>{t.footerAbout}</p><a className="footer-email" href="mailto:threadkarsa@gmail.com">threadkarsa@gmail.com</a></div>
-        <div className="footer-column"><h3>{t.exploreTitle}</h3><a href="#fitur">{t.footerFeatures}</a><a href="#alur">{t.workflowLink}</a><a href="#mitra">{t.partnerLinkShort}</a><a href="#faq">{t.questions}</a></div>
-        <div className="footer-column"><h3>{t.company}</h3><a href="#tentang">{t.aboutLink}</a><a href="#kontak">{t.contactUs}</a><a href="#/ketentuan">{t.terms}</a><a href="#/privasi">{t.privacy}</a></div>
-        <div className="footer-cta-card"><span>{t.featuredProduct}</span><b>PrintCraft</b><small>{t.productDesc}</small><a href="#printcraft">{t.productLink}</a></div>
+        <div className="footer-brand-column"><a className="wordmark" href="#/home" aria-label="ThreadKarsa"><span className="brand-lockup" aria-hidden="true"><span className="brand-initial"><img className="brand-symbol" src={brandMark} alt="" width="128" height="128"/></span><span>hreadkarsa</span></span></a><p>Kami merancang dan membangun produk digital dari kebutuhan nyata.</p><span className="footer-location"><i/> Yogyakarta, Indonesia</span></div>
+        <div className="footer-link-groups">
+          <div className="footer-column"><h3>Jelajahi</h3><a href="#tentang">Tentang kami</a><a href="#cara-kerja">Cara kami bekerja</a><a href="#arah">Prinsip kami</a><a href="#faq">Pertanyaan umum</a></div>
+          <div className="footer-column"><h3>Produk</h3><a href="#/printcraft">PrintCraft</a><a href="#kontak" onClick={event => { event.preventDefault(); document.getElementById('kontak')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>Diskusi produk</a></div>
+        </div>
+        <div className="footer-cta-card"><span>ADA YANG INGIN DIBANGUN?</span><b>Mari mulai dari kebutuhan Anda.</b><small>Ceritakan tantangan atau ide produk digital kepada tim kami.</small><a className="footer-contact-link" href="#kontak" onClick={event => { event.preventDefault(); document.getElementById('kontak')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>Mulai diskusi <span aria-hidden="true">↗</span></a></div>
       </div>
-      <div className="section-shell footer-bottom"><span>&copy; {new Date().getFullYear()} ThreadKarsa · Yogyakarta</span><span className="footer-bottom-note">{t.footerNote}</span></div>
+      <div className="section-shell footer-bottom"><span>&copy; {new Date().getFullYear()} ThreadKarsa</span><a href="mailto:threadkarsa@gmail.com">threadkarsa@gmail.com</a><div><a href="#/ketentuan">Ketentuan situs</a><a href="#/privasi">Kebijakan privasi</a></div></div>
     </footer>
-    {showBackToTop && <button className="back-to-top" type="button" aria-label="Kembali ke atas" title="Kembali ke atas" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><span>Atas</span></button>}
-  </>;
+    {showBackToTop && <button className="back-to-top" type="button" aria-label="Kembali ke atas" title="Kembali ke atas" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><span aria-hidden="true">↑</span></button>}
+    </div>
+    <div className="frame-meta frame-meta-bottom"><span>Tim produk digital</span><span>{new Date().getFullYear()} · ThreadKarsa</span></div>
+  </div>;
 }
