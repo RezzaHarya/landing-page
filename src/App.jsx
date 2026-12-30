@@ -271,7 +271,21 @@ export default function App() {
       <section className="closing-cta section-shell"><div><span className="section-kicker">SIAP MERAPIKAN OPERASIONAL?</span><h2>Lihat bagaimana PrintCraft bekerja untuk tim Anda.</h2></div><div className="hero-actions"><a className="button button-blue" href={`${printCraftUrl}/login`}>Coba demo aplikasi</a><a className="button button-light" href="#kontak">Hubungi ThreadKarsa</a></div></section>
       <section className="faq-section section-shell" id="faq"><div className="faq-intro"><h2>Pertanyaan umum</h2></div><div className="faq-list">{faqs.map(([question, answer]) => <details className="faq-item" key={question}><summary>{question}<span aria-hidden="true"/></summary><p>{answer}</p></details>)}</div></section>
 
-      <section className="contact-section section-shell" id="kontak"><div className="contact-intro"><h2>Hubungi ThreadKarsa</h2><p>Kirim pertanyaan atau ceritakan kebutuhan usaha Anda.</p><a href="mailto:threadkarsa@gmail.com">threadkarsa@gmail.com</a></div><div className="contact-form-wrap"><form className="contact-form" onSubmit={onSubmit} onInput={event => { event.target.setCustomValidity?.(''); setFormMessage(''); }}><label>Nama<input name="nama" type="text" autoComplete="name" placeholder="Nama Anda" minLength="2" required/></label><label>Organisasi atau usaha <span className="optional">opsional</span><input name="organisasi" type="text" autoComplete="organization" placeholder="Nama organisasi"/></label><label>Nomor WhatsApp<input name="whatsapp" type="tel" autoComplete="tel" inputMode="tel" placeholder="08xxxxxxxxxx" required/></label><label>Pesan<textarea name="kebutuhan" rows="3" placeholder="Tulis pesan Anda" required/></label><button className="button button-blue" type="submit">Lanjut ke WhatsApp</button><p className="form-privacy">Isian diteruskan ke WhatsApp. <a href="#/privasi" target="_blank" rel="noopener">Kebijakan Privasi</a></p><p className="form-message" aria-live="polite">{formMessage}</p></form></div></section>
+      <section className="contact-section section-shell" id="kontak">
+        <div className="contact-intro">
+          <span className="section-kicker">BICARAKAN KEBUTUHAN USAHA</span>
+          <h2>Hubungi ThreadKarsa</h2>
+          <p>Ceritakan alur kerja yang ingin dirapikan. Tim kami akan membantu membahas langkah yang cocok untuk usaha Anda.</p>
+          <div className="contact-detail-list">
+            <a className="contact-detail-card" href="mailto:threadkarsa@gmail.com"><span className="contact-detail-mark" aria-hidden="true">@</span><span><small>EMAIL</small><b>threadkarsa@gmail.com</b><em>Kirim pertanyaan lewat email</em></span><span className="contact-detail-arrow" aria-hidden="true">↗</span></a>
+            <a className="contact-detail-card" href="https://wa.me/6289562115641" target="_blank" rel="noreferrer"><span className="contact-detail-mark contact-whatsapp" aria-hidden="true">WA</span><span><small>WHATSAPP</small><b>Hubungi tim ThreadKarsa</b><em>Diskusikan kebutuhan usaha Anda</em></span><span className="contact-detail-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div className="contact-form-wrap">
+          <div className="contact-form-heading"><span className="section-kicker">FORMULIR KONTAK</span><h3>Mulai percakapan</h3><p>Isi beberapa detail agar pesan yang diteruskan ke WhatsApp lebih jelas.</p></div>
+          <form className="contact-form" onSubmit={onSubmit} onInput={event => { event.target.setCustomValidity?.(''); setFormMessage(''); }}><label>Nama<input name="nama" type="text" autoComplete="name" placeholder="Nama Anda" minLength="2" required/></label><label>Organisasi atau usaha <span className="optional">opsional</span><input name="organisasi" type="text" autoComplete="organization" placeholder="Nama organisasi"/></label><label>Nomor WhatsApp<input name="whatsapp" type="tel" autoComplete="tel" inputMode="tel" placeholder="08xxxxxxxxxx" required/></label><label>Pesan<textarea name="kebutuhan" rows="3" placeholder="Tulis pesan Anda" required/></label><button className="button button-blue" type="submit">Lanjut ke WhatsApp</button><p className="form-privacy">Isian diteruskan ke WhatsApp. <a href="#/privasi" target="_blank" rel="noopener">Kebijakan Privasi</a></p><p className="form-message" aria-live="polite">{formMessage}</p></form>
+        </div>
+      </section>
       <PartnerCarousel/>
       </>}
     </main>
